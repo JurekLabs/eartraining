@@ -1,0 +1,101 @@
+{
+  "tuning": {
+    "type": "equal",
+    "frequencyMultiplier": 2,
+    "divisions": 12,
+    "pitches": [
+      { "step": 0,  "names": ["C"] },
+      { "step": 1,  "names": ["C#", "Db"] },
+      { "step": 2,  "names": ["D"] },
+      { "step": 3,  "names": ["D#", "Eb"] },
+      { "step": 4,  "names": ["E"] },
+      { "step": 5,  "names": ["F"] },
+      { "step": 6,  "names": ["F#", "Gb"] },
+      { "step": 7,  "names": ["G"] },
+      { "step": 8,  "names": ["G#", "Ab"] },
+      { "step": 9,  "names": ["A"] },
+      { "step": 10, "names": ["A#", "Bb"] },
+      { "step": 11, "names": ["B"] }
+    ],
+    "reference": {
+      "step": 9,
+      "octave": 4,
+      "frequency": 440
+    },
+    "registers": {
+      "name": "Octave",
+      "min": 0,
+      "max": 8,
+      "defaultMin": 3,
+      "defaultMax": 5
+    }
+  },
+  "families": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [0]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "m2",
+          "name": "Minor Second",
+          "symbol": "m2",
+          "intervals": [0, 1]
+        },
+        {
+          "id": "M2",
+          "name": "Major Second",
+          "symbol": "M2",
+          "intervals": [0, 2]
+        },
+        {
+          "id": "P5",
+          "name": "Perfect Fifth",
+          "symbol": "P5",
+          "intervals": [0, 7]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "maj",
+          "name": "Major",
+          "symbol": "",
+          "intervals": [0, 4, 7]
+        },
+        {
+          "id": "min",
+          "name": "Minor",
+          "symbol": "m",
+          "intervals": [0, 3, 7]
+        },
+        {
+          "id": "dim",
+          "name": "Diminished",
+          "symbol": "dim",
+          "intervals": [0, 3, 6]
+        },
+        {
+          "id": "aug",
+          "name": "Augmented",
+          "symbol": "aug",
+          "intervals": [0, 4, 8]
+        }
+      ]
+    }
+  ]
+}
