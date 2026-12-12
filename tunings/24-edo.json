@@ -1,0 +1,171 @@
+{
+  "id": "24-edo",
+  "name": "24-Tone Equal Temperament",
+  "type": "equal",
+  "frequencyMultiplier": 2,
+  "divisions": 24,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ]
+    },
+    {
+      "step": 1,
+      "names": [
+        "C half-sharp"
+      ]
+    },
+    {
+      "step": 2,
+      "names": [
+        "C#",
+        "Db"
+      ]
+    },
+    {
+      "step": 3,
+      "names": [
+        "D half-flat"
+      ]
+    },
+    {
+      "step": 4,
+      "names": [
+        "D"
+      ]
+    },
+    {
+      "step": 5,
+      "names": [
+        "D half-sharp"
+      ]
+    },
+    {
+      "step": 6,
+      "names": [
+        "D#",
+        "Eb"
+      ]
+    },
+    {
+      "step": 7,
+      "names": [
+        "E half-flat"
+      ]
+    },
+    {
+      "step": 8,
+      "names": [
+        "E"
+      ]
+    },
+    {
+      "step": 9,
+      "names": [
+        "E half-sharp",
+        "F half-flat"
+      ]
+    },
+    {
+      "step": 10,
+      "names": [
+        "F"
+      ]
+    },
+    {
+      "step": 11,
+      "names": [
+        "F half-sharp"
+      ]
+    },
+    {
+      "step": 12,
+      "names": [
+        "F#",
+        "Gb"
+      ]
+    },
+    {
+      "step": 13,
+      "names": [
+        "G half-flat"
+      ]
+    },
+    {
+      "step": 14,
+      "names": [
+        "G"
+      ]
+    },
+    {
+      "step": 15,
+      "names": [
+        "G half-sharp"
+      ]
+    },
+    {
+      "step": 16,
+      "names": [
+        "G#",
+        "Ab"
+      ]
+    },
+    {
+      "step": 17,
+      "names": [
+        "A half-flat"
+      ]
+    },
+    {
+      "step": 18,
+      "names": [
+        "A"
+      ]
+    },
+    {
+      "step": 19,
+      "names": [
+        "A half-sharp"
+      ]
+    },
+    {
+      "step": 20,
+      "names": [
+        "A#",
+        "Bb"
+      ]
+    },
+    {
+      "step": 21,
+      "names": [
+        "B half-flat"
+      ]
+    },
+    {
+      "step": 22,
+      "names": [
+        "B"
+      ]
+    },
+    {
+      "step": 23,
+      "names": [
+        "B half-sharp"
+      ]
+    }
+  ],
+  "reference": {
+    "step": 18,
+    "octave": 4,
+    "frequency": 440
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

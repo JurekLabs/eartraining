@@ -1,368 +1,368 @@
 {
-    "id": "traditional",
-    "name": "Traditional Harmony",
-    "tuning": "12-edo",
-    "categories": [
+  "id": "traditional",
+  "name": "Traditional Harmony",
+  "tuning": "12-edo",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
         {
-            "id": "monads",
-            "name": "Monads",
-            "structures": [
-                {
-                    "id": "single",
-                    "name": "Single Note",
-                    "symbol": "",
-                    "intervals": [
-                        0
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "dyads",
-            "name": "Dyads",
-            "structures": [
-                {
-                    "id": "m2",
-                    "name": "Minor Second",
-                    "symbol": "m2",
-                    "intervals": [
-                        0,
-                        1
-                    ]
-                },
-                {
-                    "id": "M2",
-                    "name": "Major Second",
-                    "symbol": "M2",
-                    "intervals": [
-                        0,
-                        2
-                    ]
-                },
-                {
-                    "id": "m3",
-                    "name": "Minor Third",
-                    "symbol": "m3",
-                    "intervals": [
-                        0,
-                        3
-                    ]
-                },
-                {
-                    "id": "M3",
-                    "name": "Major Third",
-                    "symbol": "M3",
-                    "intervals": [
-                        0,
-                        4
-                    ]
-                },
-                {
-                    "id": "P4",
-                    "name": "Perfect Fourth",
-                    "symbol": "P4",
-                    "intervals": [
-                        0,
-                        5
-                    ]
-                },
-                {
-                    "id": "d5",
-                    "name": "Diminished Fifth",
-                    "symbol": "d5",
-                    "intervals": [
-                        0,
-                        6
-                    ]
-                },
-                {
-                    "id": "P5",
-                    "name": "Perfect Fifth",
-                    "symbol": "P5",
-                    "intervals": [
-                        0,
-                        7
-                    ]
-                },
-                {
-                    "id": "m6",
-                    "name": "Minor Sixth",
-                    "symbol": "m6",
-                    "intervals": [
-                        0,
-                        8
-                    ]
-                },
-                {
-                    "id": "M6",
-                    "name": "Major Sixth",
-                    "symbol": "M6",
-                    "intervals": [
-                        0,
-                        9
-                    ]
-                },
-                {
-                    "id": "m7",
-                    "name": "Minor Seventh",
-                    "symbol": "m7",
-                    "intervals": [
-                        0,
-                        10
-                    ]
-                },
-                {
-                    "id": "M7",
-                    "name": "Major Seventh",
-                    "symbol": "M7",
-                    "intervals": [
-                        0,
-                        11
-                    ]
-                },
-                {
-                    "id": "P8",
-                    "name": "Perfect Octave",
-                    "symbol": "P8",
-                    "intervals": [
-                        0,
-                        12
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "triads",
-            "name": "Triads",
-            "structures": [
-                {
-                    "id": "maj",
-                    "name": "Major",
-                    "symbol": "",
-                    "intervals": [
-                        0,
-                        4,
-                        7
-                    ]
-                },
-                {
-                    "id": "min",
-                    "name": "Minor",
-                    "symbol": "m",
-                    "intervals": [
-                        0,
-                        3,
-                        7
-                    ]
-                },
-                {
-                    "id": "dim",
-                    "name": "Diminished",
-                    "symbol": "dim",
-                    "intervals": [
-                        0,
-                        3,
-                        6
-                    ]
-                },
-                {
-                    "id": "aug",
-                    "name": "Augmented",
-                    "symbol": "aug",
-                    "intervals": [
-                        0,
-                        4,
-                        8
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "sevenths",
-            "name": "Seventh Chords",
-            "structures": [
-                {
-                    "id": "maj7",
-                    "name": "Major Seventh",
-                    "symbol": "maj7",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        11
-                    ]
-                },
-                {
-                    "id": "dom7",
-                    "name": "Dominant Seventh",
-                    "symbol": "7",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        10
-                    ]
-                },
-                {
-                    "id": "min7",
-                    "name": "Minor Seventh",
-                    "symbol": "m7",
-                    "intervals": [
-                        0,
-                        3,
-                        7,
-                        10
-                    ]
-                },
-                {
-                    "id": "hdim7",
-                    "name": "Half-Diminished Seventh",
-                    "symbol": "m7(b5)",
-                    "intervals": [
-                        0,
-                        3,
-                        6,
-                        10
-                    ]
-                },
-                {
-                    "id": "dim7",
-                    "name": "Diminished Seventh",
-                    "symbol": "dim7",
-                    "intervals": [
-                        0,
-                        3,
-                        6,
-                        9
-                    ]
-                },
-                {
-                    "id": "minMaj7",
-                    "name": "Minor-Major Seventh",
-                    "symbol": "m(maj7)",
-                    "intervals": [
-                        0,
-                        3,
-                        7,
-                        11
-                    ]
-                },
-                {
-                    "id": "augMaj7",
-                    "name": "Augmented-Major Seventh",
-                    "symbol": "aug(maj7)",
-                    "intervals": [
-                        0,
-                        4,
-                        8,
-                        11
-                    ]
-                },
-                {
-                    "id": "aug7",
-                    "name": "Augmented Seventh",
-                    "symbol": "7(#5)",
-                    "intervals": [
-                        0,
-                        4,
-                        8,
-                        10
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "ninths",
-            "name": "Ninth Chords",
-            "structures": [
-                {
-                    "id": "dom9",
-                    "name": "Dominant Ninth",
-                    "symbol": "9",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        10,
-                        14
-                    ]
-                },
-                {
-                    "id": "dom9b9",
-                    "name": "Dominant Minor Ninth",
-                    "symbol": "7(b9)",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        10,
-                        13
-                    ]
-                },
-                {
-                    "id": "maj9",
-                    "name": "Major Ninth",
-                    "symbol": "maj9",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        11,
-                        14
-                    ]
-                },
-                {
-                    "id": "min9",
-                    "name": "Minor Ninth",
-                    "symbol": "m9",
-                    "intervals": [
-                        0,
-                        3,
-                        7,
-                        10,
-                        14
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "elevenths",
-            "name": "Eleventh Chords",
-            "structures": [
-                {
-                    "id": "dom11",
-                    "name": "Dominant Eleventh",
-                    "symbol": "11",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        10,
-                        14,
-                        17
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "thirteenths",
-            "name": "Thirteenth Chords",
-            "structures": [
-                {
-                    "id": "dom13",
-                    "name": "Dominant Thirteenth (Full Stack)",
-                    "symbol": "13",
-                    "intervals": [
-                        0,
-                        4,
-                        7,
-                        10,
-                        14,
-                        17,
-                        21
-                    ]
-                }
-            ]
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [
+            0
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "m2",
+          "name": "Minor Second",
+          "symbol": "m2",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "M2",
+          "name": "Major Second",
+          "symbol": "M2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "m3",
+          "name": "Minor Third",
+          "symbol": "m3",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "M3",
+          "name": "Major Third",
+          "symbol": "M3",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "P4",
+          "name": "Perfect Fourth",
+          "symbol": "P4",
+          "intervals": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "Tritone (Augmented Fourth / Diminished Fifth)",
+          "symbol": "A4/d5",
+          "intervals": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "P5",
+          "name": "Perfect Fifth",
+          "symbol": "P5",
+          "intervals": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "m6",
+          "name": "Minor Sixth",
+          "symbol": "m6",
+          "intervals": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "M6",
+          "name": "Major Sixth",
+          "symbol": "M6",
+          "intervals": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "m7",
+          "name": "Minor Seventh",
+          "symbol": "m7",
+          "intervals": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "M7",
+          "name": "Major Seventh",
+          "symbol": "M7",
+          "intervals": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "P8",
+          "name": "Perfect Octave",
+          "symbol": "P8",
+          "intervals": [
+            0,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "maj",
+          "name": "Major",
+          "symbol": "",
+          "intervals": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "id": "min",
+          "name": "Minor",
+          "symbol": "m",
+          "intervals": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "id": "dim",
+          "name": "Diminished",
+          "symbol": "dim",
+          "intervals": [
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "id": "aug",
+          "name": "Augmented",
+          "symbol": "aug",
+          "intervals": [
+            0,
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sevenths",
+      "name": "Seventh Chords",
+      "structures": [
+        {
+          "id": "maj7",
+          "name": "Major Seventh",
+          "symbol": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "id": "dom7",
+          "name": "Dominant Seventh",
+          "symbol": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "id": "min7",
+          "name": "Minor Seventh",
+          "symbol": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "id": "hdim7",
+          "name": "Half-Diminished Seventh",
+          "symbol": "m7(b5)",
+          "intervals": [
+            0,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "id": "dim7",
+          "name": "Diminished Seventh",
+          "symbol": "dim7",
+          "intervals": [
+            0,
+            3,
+            6,
+            9
+          ]
+        },
+        {
+          "id": "minMaj7",
+          "name": "Minor-Major Seventh (Less Common)",
+          "symbol": "m(maj7)",
+          "intervals": [
+            0,
+            3,
+            7,
+            11
+          ]
+        },
+        {
+          "id": "augMaj7",
+          "name": "Augmented-Major Seventh (Less Common)",
+          "symbol": "aug(maj7)",
+          "intervals": [
+            0,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "id": "aug7",
+          "name": "Augmented Seventh / Dominant Seventh Sharp Fifth (Less Common)",
+          "symbol": "7(#5)",
+          "intervals": [
+            0,
+            4,
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ninths",
+      "name": "Ninth Chords",
+      "structures": [
+        {
+          "id": "dom9",
+          "name": "Dominant Ninth",
+          "symbol": "9",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14
+          ]
+        },
+        {
+          "id": "dom9b9",
+          "name": "Dominant Ninth (Flat Ninth)",
+          "symbol": "7(b9)",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            13
+          ]
+        },
+        {
+          "id": "maj9",
+          "name": "Major Ninth (Less Common)",
+          "symbol": "maj9",
+          "intervals": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ]
+        },
+        {
+          "id": "min9",
+          "name": "Minor Ninth (Less Common)",
+          "symbol": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elevenths",
+      "name": "Eleventh Chords",
+      "structures": [
+        {
+          "id": "dom11",
+          "name": "Dominant Eleventh (Full Stack; Less Common)",
+          "symbol": "11",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thirteenths",
+      "name": "Thirteenth Chords",
+      "structures": [
+        {
+          "id": "dom13",
+          "name": "Dominant Thirteenth (Full Stack; Less Common)",
+          "symbol": "13",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14,
+            17,
+            21
+          ]
+        }
+      ]
+    }
+  ]
 }

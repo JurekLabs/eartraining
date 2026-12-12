@@ -1,0 +1,325 @@
+{
+  "id": "19-edo-example",
+  "name": "19-EDO Example Structures",
+  "tuning": "19-edo",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "A1",
+          "name": "Augmented Unison",
+          "symbol": "A1",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "m2",
+          "name": "Minor Second",
+          "symbol": "m2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "M2",
+          "name": "Major Second",
+          "symbol": "M2",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "A2",
+          "name": "Augmented Second / Diminished Third",
+          "symbol": "A2/d3",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "m3",
+          "name": "Minor Third",
+          "symbol": "m3",
+          "intervals": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "M3",
+          "name": "Major Third",
+          "symbol": "M3",
+          "intervals": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "A3",
+          "name": "Augmented Third / Diminished Fourth",
+          "symbol": "A3/d4",
+          "intervals": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "P4",
+          "name": "Perfect Fourth",
+          "symbol": "P4",
+          "intervals": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "A4",
+          "name": "Augmented Fourth",
+          "symbol": "A4",
+          "intervals": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "Diminished Fifth",
+          "symbol": "d5",
+          "intervals": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "P5",
+          "name": "Perfect Fifth",
+          "symbol": "P5",
+          "intervals": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "A5",
+          "name": "Augmented Fifth / Diminished Sixth",
+          "symbol": "A5/d6",
+          "intervals": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "m6",
+          "name": "Minor Sixth",
+          "symbol": "m6",
+          "intervals": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "M6",
+          "name": "Major Sixth",
+          "symbol": "M6",
+          "intervals": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "A6",
+          "name": "Augmented Sixth / Diminished Seventh",
+          "symbol": "A6/d7",
+          "intervals": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "m7",
+          "name": "Minor Seventh",
+          "symbol": "m7",
+          "intervals": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": "M7",
+          "name": "Major Seventh",
+          "symbol": "M7",
+          "intervals": [
+            0,
+            17
+          ]
+        },
+        {
+          "id": "A7",
+          "name": "Augmented Seventh / Diminished Octave",
+          "symbol": "A7/d8",
+          "intervals": [
+            0,
+            18
+          ]
+        },
+        {
+          "id": "P8",
+          "name": "Perfect Octave",
+          "symbol": "P8",
+          "intervals": [
+            0,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "maj",
+          "name": "Major",
+          "symbol": "",
+          "intervals": [
+            0,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "min",
+          "name": "Minor",
+          "symbol": "m",
+          "intervals": [
+            0,
+            5,
+            11
+          ]
+        },
+        {
+          "id": "dim",
+          "name": "Diminished",
+          "symbol": "dim",
+          "intervals": [
+            0,
+            5,
+            10
+          ]
+        },
+        {
+          "id": "aug",
+          "name": "Augmented",
+          "symbol": "aug",
+          "intervals": [
+            0,
+            6,
+            12
+          ]
+        },
+        {
+          "id": "sus2",
+          "name": "Suspended Second",
+          "symbol": "sus2",
+          "intervals": [
+            0,
+            3,
+            11
+          ]
+        },
+        {
+          "id": "sus4",
+          "name": "Suspended Fourth",
+          "symbol": "sus4",
+          "intervals": [
+            0,
+            8,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sevenths",
+      "name": "Seventh Chords",
+      "structures": [
+        {
+          "id": "maj7",
+          "name": "Major Seventh",
+          "symbol": "maj7",
+          "intervals": [
+            0,
+            6,
+            11,
+            17
+          ]
+        },
+        {
+          "id": "dom7",
+          "name": "Dominant Seventh",
+          "symbol": "7",
+          "intervals": [
+            0,
+            6,
+            11,
+            16
+          ]
+        },
+        {
+          "id": "min7",
+          "name": "Minor Seventh",
+          "symbol": "m7",
+          "intervals": [
+            0,
+            5,
+            11,
+            16
+          ]
+        },
+        {
+          "id": "hdim7",
+          "name": "Half-Diminished Seventh",
+          "symbol": "m7(b5)",
+          "intervals": [
+            0,
+            5,
+            10,
+            16
+          ]
+        },
+        {
+          "id": "dim7",
+          "name": "Diminished Seventh",
+          "symbol": "dim7",
+          "intervals": [
+            0,
+            5,
+            10,
+            15
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "id": "24-edo-example",
+  "name": "24-EDO Example Structures",
+  "tuning": "24-edo",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "quarter",
+          "name": "Quarter Tone",
+          "symbol": "QT",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "m2",
+          "name": "Minor Second",
+          "symbol": "m2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "name": "Neutral Second",
+          "symbol": "n2",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "M2",
+          "name": "Major Second",
+          "symbol": "M2",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "step5",
+          "name": "250-Cent Interval",
+          "symbol": "250c",
+          "intervals": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "m3",
+          "name": "Minor Third",
+          "symbol": "m3",
+          "intervals": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "n3",
+          "name": "Neutral Third",
+          "symbol": "n3",
+          "intervals": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "M3",
+          "name": "Major Third",
+          "symbol": "M3",
+          "intervals": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "step9",
+          "name": "450-Cent Interval",
+          "symbol": "450c",
+          "intervals": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "P4",
+          "name": "Perfect Fourth",
+          "symbol": "P4",
+          "intervals": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "step11",
+          "name": "550-Cent Interval",
+          "symbol": "550c",
+          "intervals": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "Tritone (Augmented Fourth / Diminished Fifth)",
+          "symbol": "A4/d5",
+          "intervals": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "step13",
+          "name": "650-Cent Interval",
+          "symbol": "650c",
+          "intervals": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "P5",
+          "name": "Perfect Fifth",
+          "symbol": "P5",
+          "intervals": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "step15",
+          "name": "750-Cent Interval",
+          "symbol": "750c",
+          "intervals": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "m6",
+          "name": "Minor Sixth",
+          "symbol": "m6",
+          "intervals": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": "n6",
+          "name": "Neutral Sixth",
+          "symbol": "n6",
+          "intervals": [
+            0,
+            17
+          ]
+        },
+        {
+          "id": "M6",
+          "name": "Major Sixth",
+          "symbol": "M6",
+          "intervals": [
+            0,
+            18
+          ]
+        },
+        {
+          "id": "step19",
+          "name": "950-Cent Interval",
+          "symbol": "950c",
+          "intervals": [
+            0,
+            19
+          ]
+        },
+        {
+          "id": "m7",
+          "name": "Minor Seventh",
+          "symbol": "m7",
+          "intervals": [
+            0,
+            20
+          ]
+        },
+        {
+          "id": "n7",
+          "name": "Neutral Seventh",
+          "symbol": "n7",
+          "intervals": [
+            0,
+            21
+          ]
+        },
+        {
+          "id": "M7",
+          "name": "Major Seventh",
+          "symbol": "M7",
+          "intervals": [
+            0,
+            22
+          ]
+        },
+        {
+          "id": "step23",
+          "name": "1150-Cent Interval",
+          "symbol": "1150c",
+          "intervals": [
+            0,
+            23
+          ]
+        },
+        {
+          "id": "P8",
+          "name": "Perfect Octave",
+          "symbol": "P8",
+          "intervals": [
+            0,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "maj",
+          "name": "Major",
+          "symbol": "",
+          "intervals": [
+            0,
+            8,
+            14
+          ]
+        },
+        {
+          "id": "min",
+          "name": "Minor",
+          "symbol": "m",
+          "intervals": [
+            0,
+            6,
+            14
+          ]
+        },
+        {
+          "id": "neutral",
+          "name": "Neutral",
+          "symbol": "n",
+          "intervals": [
+            0,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "dim",
+          "name": "Diminished",
+          "symbol": "dim",
+          "intervals": [
+            0,
+            6,
+            12
+          ]
+        },
+        {
+          "id": "aug",
+          "name": "Augmented",
+          "symbol": "aug",
+          "intervals": [
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "id": "sus2",
+          "name": "Suspended Second",
+          "symbol": "sus2",
+          "intervals": [
+            0,
+            4,
+            14
+          ]
+        },
+        {
+          "id": "sus4",
+          "name": "Suspended Fourth",
+          "symbol": "sus4",
+          "intervals": [
+            0,
+            10,
+            14
+          ]
+        },
+        {
+          "id": "susNeutral2",
+          "name": "Suspended Neutral Second",
+          "symbol": "sus(n2)",
+          "intervals": [
+            0,
+            3,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sevenths",
+      "name": "Seventh Chords",
+      "structures": [
+        {
+          "id": "maj7",
+          "name": "Major Seventh",
+          "symbol": "maj7",
+          "intervals": [
+            0,
+            8,
+            14,
+            22
+          ]
+        },
+        {
+          "id": "dom7",
+          "name": "Dominant Seventh",
+          "symbol": "7",
+          "intervals": [
+            0,
+            8,
+            14,
+            20
+          ]
+        },
+        {
+          "id": "min7",
+          "name": "Minor Seventh",
+          "symbol": "m7",
+          "intervals": [
+            0,
+            6,
+            14,
+            20
+          ]
+        },
+        {
+          "id": "hdim7",
+          "name": "Half-Diminished Seventh",
+          "symbol": "m7(b5)",
+          "intervals": [
+            0,
+            6,
+            12,
+            20
+          ]
+        },
+        {
+          "id": "dim7",
+          "name": "Diminished Seventh",
+          "symbol": "dim7",
+          "intervals": [
+            0,
+            6,
+            12,
+            18
+          ]
+        },
+        {
+          "id": "neutral7",
+          "name": "Neutral Triad with Neutral Seventh",
+          "symbol": "n(n7)",
+          "intervals": [
+            0,
+            7,
+            14,
+            21
+          ]
+        }
+      ]
+    }
+  ]
+}

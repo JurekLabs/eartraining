@@ -1,0 +1,136 @@
+{
+  "id": "19-edo",
+  "name": "19-Tone Equal Temperament",
+  "type": "equal",
+  "frequencyMultiplier": 2,
+  "divisions": 19,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ]
+    },
+    {
+      "step": 1,
+      "names": [
+        "C#"
+      ]
+    },
+    {
+      "step": 2,
+      "names": [
+        "Db"
+      ]
+    },
+    {
+      "step": 3,
+      "names": [
+        "D"
+      ]
+    },
+    {
+      "step": 4,
+      "names": [
+        "D#"
+      ]
+    },
+    {
+      "step": 5,
+      "names": [
+        "Eb"
+      ]
+    },
+    {
+      "step": 6,
+      "names": [
+        "E"
+      ]
+    },
+    {
+      "step": 7,
+      "names": [
+        "E#",
+        "Fb"
+      ]
+    },
+    {
+      "step": 8,
+      "names": [
+        "F"
+      ]
+    },
+    {
+      "step": 9,
+      "names": [
+        "F#"
+      ]
+    },
+    {
+      "step": 10,
+      "names": [
+        "Gb"
+      ]
+    },
+    {
+      "step": 11,
+      "names": [
+        "G"
+      ]
+    },
+    {
+      "step": 12,
+      "names": [
+        "G#"
+      ]
+    },
+    {
+      "step": 13,
+      "names": [
+        "Ab"
+      ]
+    },
+    {
+      "step": 14,
+      "names": [
+        "A"
+      ]
+    },
+    {
+      "step": 15,
+      "names": [
+        "A#"
+      ]
+    },
+    {
+      "step": 16,
+      "names": [
+        "Bb"
+      ]
+    },
+    {
+      "step": 17,
+      "names": [
+        "B"
+      ]
+    },
+    {
+      "step": 18,
+      "names": [
+        "B#"
+      ]
+    }
+  ],
+  "reference": {
+    "step": 14,
+    "octave": 4,
+    "frequency": 440
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}
