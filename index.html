@@ -29,35 +29,51 @@
         </header>
 
         <main>
-            <details id="configuration" open>
+            <details id="configuration">
                 <summary>Configuration</summary>
 
                 <!-- Sequence Settings -->
-                <details id="sequenceSettings" open>
+                <details id="sequenceSettings">
                     <summary>Sequence Settings</summary>
 
-                    <div class="control">
-                        <label for="bpm">Tempo (BPM)</label>
-                        <input id="bpm" type="number"
-                               min="30" max="220" value="80" />
-                    </div>
+                    <details id="basicSettings">
+                        <summary>Basic Settings</summary>
 
-                    <div class="control">
-                        <label for="events">Number of Events</label>
-                        <input id="events" type="number"
-                               min="1" max="16" value="4" />
-                    </div>
+                        <p class="setting-description">
+                            Control tempo and number of events.
+                        </p>
 
-                    <div class="control">
-                        <label for="distribution">Probability Distribution</label>
-                        <select id="distribution">
-                            <option value="candidate">Uniform by Candidate</option>
-                            <option value="structure">Uniform by Structure</option>
-                            <option value="category">Uniform by Category</option>
-                        </select>
-                    </div>
+                        <div class="control">
+                            <label for="bpm">Tempo (BPM)</label>
+                            <input id="bpm" type="number"
+                                   min="30" max="220" value="80" />
+                        </div>
 
-                    <details id="relationshipSettings" open>
+                        <div class="control">
+                            <label for="events">Number of Events</label>
+                            <input id="events" type="number"
+                                   min="1" max="16" value="4" />
+                        </div>
+                    </details>
+
+                    <details id="probabilitySettings">
+                        <summary>Probability Settings</summary>
+
+                        <p class="setting-description">
+                            Choose how eligible musical events are weighted during generation.
+                        </p>
+
+                        <div class="control">
+                            <label for="distribution">Probability Distribution</label>
+                            <select id="distribution">
+                                <option value="candidate">Uniform by Candidate</option>
+                                <option value="structure">Uniform by Structure</option>
+                                <option value="category">Uniform by Category</option>
+                            </select>
+                        </div>
+                    </details>
+
+                    <details id="relationshipSettings">
                         <summary>Event Relationships</summary>
 
                         <p class="setting-description">
@@ -121,7 +137,7 @@
                         </div>
                     </details>
 
-                    <details id="movementSettings" open>
+                    <details id="movementSettings">
                         <summary>Pitch Movement</summary>
 
                         <p class="setting-description">
@@ -179,11 +195,10 @@
                             </div>
                         </fieldset>
                     </details>
-
                 </details>
 
                 <!-- Sound Settings -->
-                <details id="soundSettings" open>
+                <details id="soundSettings">
                     <summary>Sound Settings</summary>
 
                     <div class="control">
@@ -209,29 +224,33 @@
                 </details>
 
                 <!-- Musical Settings -->
-                <details id="musicalSettings" open>
+                <details id="musicalSettings">
                     <summary>Musical Settings</summary>
 
-                    <div class="musical-selectors">
-                        <div class="control">
-                            <label for="tuning">Tuning System</label>
-                            <select id="tuning" disabled></select>
-                        </div>
+                    <details id="musicalSelectionSettings">
+                        <summary>Tuning and Library</summary>
 
-                        <div class="control">
-                            <label for="structureLibrary">Structure Library</label>
-                            <select id="structureLibrary" disabled></select>
+                        <div class="musical-selectors">
+                            <div class="control">
+                                <label for="tuning">Tuning System</label>
+                                <select id="tuning" disabled></select>
+                            </div>
+
+                            <div class="control">
+                                <label for="structureLibrary">Structure Library</label>
+                                <select id="structureLibrary" disabled></select>
+                            </div>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Available Roots -->
-                    <details id="rootSettings" open>
+                    <details id="rootSettings">
                         <summary>Available Roots</summary>
                         <div id="roots"></div>
                     </details>
 
                     <!-- Register Range -->
-                    <details id="registerSettings" open>
+                    <details id="registerSettings">
                         <summary id="registerLegend">
                             Register Range
                         </summary>
@@ -256,7 +275,7 @@
                     </details>
 
                     <!-- Voicing Settings -->
-                    <details id="voicingSettings" open>
+                    <details id="voicingSettings">
                         <summary>Voicing</summary>
 
                         <div class="control">
@@ -275,7 +294,7 @@
                     </details>
 
                     <!-- Harmonic Structures -->
-                    <details id="harmonicSettings" open>
+                    <details id="harmonicSettings">
                         <summary>Harmonic Structures</summary>
                         <div id="structures"></div>
                     </details>

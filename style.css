@@ -148,13 +148,6 @@ summary:hover {
     font-size: 1rem;
 }
 
-#musicalSettings details {
-    margin-top: 12px;
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-
 details[open] > summary {
     margin-bottom: 12px;
 }
@@ -576,15 +569,16 @@ select:disabled {
     cursor: default;
 }
 
-/* Event relationship settings */
+/* Nested configuration sections */
 
-#relationshipSettings,
-#movementSettings {
+#configuration > details details {
     margin-top: 12px;
     padding: 12px 16px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
+
+/* Event relationship settings */
 
 .setting-description {
     margin-bottom: 12px;
