@@ -23,16 +23,55 @@ document.getElementById("preview")
             .catch(console.error);
     });
 
-document.getElementById("system")
+async function updateMusicalSettings(update) {
+    const tuning = document.getElementById("tuning");
+    const library = document.getElementById("structureLibrary");
+    const generate = document.getElementById("generateSequence");
+    const output = document.getElementById("sequenceOutput");
+
+    tuning.disabled = true;
+    library.disabled = true;
+    generate.disabled = true;
+
+    currentSystem = null;
+    generatedSequence = [];
+
+    document.getElementById("answerGrid").replaceChildren();
+    document.getElementById("structures").replaceChildren();
+
+    document.getElementById("playSequence").disabled = true;
+    document.getElementById("checkAll").disabled = true;
+
+    output.textContent = "";
+
+    try {
+        await update();
+    } catch (error) {
+        currentSystem = null;
+
+        document.getElementById("structures").replaceChildren();
+
+        output.textContent = error.message;
+        console.error(error);
+    } finally {
+        tuning.disabled = !tuning.options.length;
+        library.disabled = !library.options.length;
+        generate.disabled = currentSystem === null;
+    }
+}
+
+document.getElementById("tuning")
     .addEventListener("change", event => {
-        generatedSequence = [];
+        updateMusicalSettings(() =>
+            loadTuning(event.target.value)
+        );
+    });
 
-        document.getElementById("answerGrid").replaceChildren();
-        document.getElementById("sequenceOutput").textContent = "";
-        document.getElementById("playSequence").disabled = true;
-
-        loadSystem(event.target.value)
-            .catch(console.error);
+document.getElementById("structureLibrary")
+    .addEventListener("change", event => {
+        updateMusicalSettings(() =>
+            loadStructureLibrary(event.target.value)
+        );
     });
 
 document.getElementById("generateSequence")
@@ -54,7 +93,7 @@ document.getElementById("generateSequence")
                 sound: document.getElementById("relationshipSound").value,
                 root: document.getElementById("relationshipRoot").value,
                 register: document.getElementById("relationshipRegister").value,
-                family: document.getElementById("relationshipFamily").value,
+                category: document.getElementById("relationshipCategory").value,
                 structure: document.getElementById("relationshipStructure").value,
                 inversion: document.getElementById("relationshipInversion").value
             };
@@ -153,4 +192,4 @@ document.getElementById("checkAll")
         });
     });
 
-loadSystems().catch(console.error);
+updateMusicalSettings(loadMusicalCatalogs);

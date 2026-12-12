@@ -1,0 +1,17 @@
+[
+  {
+    "id": "12-edo",
+    "name": "12-Tone Equal Temperament",
+    "file": "12-edo.json"
+  },
+  {
+    "id": "19-edo",
+    "name": "19-Tone Equal Temperament",
+    "file": "19-edo.json"
+  },
+  {
+    "id": "24-edo",
+    "name": "24-Tone Equal Temperament",
+    "file": "24-edo.json"
+  }
+]

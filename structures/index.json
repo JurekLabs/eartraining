@@ -1,0 +1,26 @@
+[
+  {
+    "id": "test",
+    "name": "Test Structures",
+    "file": "test.json",
+    "tuning": "12-edo"
+  },
+  {
+    "id": "traditional",
+    "name": "Traditional Harmony",
+    "file": "traditional.json",
+    "tuning": "12-edo"
+  },
+  {
+    "id": "jazz",
+    "name": "Jazz Harmony",
+    "file": "jazz.json",
+    "tuning": "12-edo"
+  },
+  {
+    "id": "19-edo",
+    "name": "19-EDO Structures",
+    "file": "19-edo.json",
+    "tuning": "19-edo"
+  }
+]

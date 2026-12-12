@@ -1,39 +1,123 @@
-async function loadSystems() {
-    const response = await fetch("systems/index.json");
-    const systems = await response.json();
+let tuningCatalog = [];
+let structureCatalog = [];
+let selectedTuning = null;
 
-    const select = document.getElementById("system");
+async function fetchMusicalJSON(path) {
+    const response = await fetch(path);
 
+    if (!response.ok) {
+        throw new Error(`Unable to load ${path}`);
+    }
+
+    return response.json();
+}
+
+function populateCatalog(select, entries) {
     select.replaceChildren();
 
-    systems.forEach(system => {
-        const option = document.createElement("option");
-
-        option.value = system.file;
-        option.textContent = system.name;
-
-        select.appendChild(option);
-    });
-
-    if (select.value) {
-        await loadSystem(select.value);
+    for (const entry of entries) {
+        select.appendChild(new Option(entry.name, entry.id));
     }
 }
 
-async function loadSystem(file) {
-    const response = await fetch(`systems/${file}`);
+async function loadMusicalCatalogs() {
+    [tuningCatalog, structureCatalog] = await Promise.all([
+        fetchMusicalJSON("tunings/index.json"),
+        fetchMusicalJSON("structures/index.json")
+    ]);
 
-    if (!response.ok) {
-        throw new Error(`Unable to load system: ${file}`);
+    const select = document.getElementById("tuning");
+    populateCatalog(select, tuningCatalog);
+
+    if (!select.value) {
+        throw new Error("No tuning systems available.");
     }
 
-    currentSystem = await response.json();
+    await loadTuning(select.value);
+}
 
-    renderRoots(currentSystem.tuning);
-    renderRegisters(currentSystem.tuning);
-    renderStructures(currentSystem.families);
+async function loadTuning(id) {
+    selectedTuning = null;
 
-    console.log("Loaded musical system:", currentSystem);
+    const librarySelect =
+        document.getElementById("structureLibrary");
+
+    librarySelect.replaceChildren();
+    document.getElementById("roots").replaceChildren();
+
+    for (const registerId of [
+        "minimumRegister",
+        "maximumRegister"
+    ]) {
+        const input = document.getElementById(registerId);
+        input.value = "";
+        input.disabled = true;
+    }
+
+    const entry = tuningCatalog.find(
+        item => item.id === id
+    );
+
+    if (!entry) {
+        throw new Error("Unknown tuning system.");
+    }
+
+    const tuning = await fetchMusicalJSON(
+        `tunings/${entry.file}`
+    );
+
+    if (tuning.id !== entry.id) {
+        throw new Error("Tuning ID does not match its catalog.");
+    }
+
+    selectedTuning = tuning;
+
+    renderRoots(tuning);
+    renderRegisters(tuning);
+
+    const compatible = structureCatalog.filter(
+        item => item.tuning === tuning.id
+    );
+
+    populateCatalog(librarySelect, compatible);
+
+    if (!librarySelect.value) {
+        throw new Error(
+            "No structure libraries available for this tuning."
+        );
+    }
+
+    await loadStructureLibrary(librarySelect.value);
+}
+
+async function loadStructureLibrary(id) {
+    const entry = structureCatalog.find(item =>
+        item.id === id &&
+        item.tuning === selectedTuning?.id
+    );
+
+    if (!entry) {
+        throw new Error("Incompatible structure library.");
+    }
+
+    const library = await fetchMusicalJSON(
+        `structures/${entry.file}`
+    );
+
+    if (library.id !== entry.id ||
+        library.tuning !== selectedTuning.id ||
+        !Array.isArray(library.categories)) {
+        throw new Error(
+            "Invalid or incompatible structure library."
+        );
+    }
+
+    currentSystem = {
+        tuning: selectedTuning,
+        categories: library.categories
+    };
+
+    renderStructures(currentSystem.categories);
 }
 
 function getFrequency(step, octave, tuning) {
@@ -65,8 +149,8 @@ function getSelectedStructures() {
         checkbox => checkbox.value
     );
 
-    return currentSystem.families
-        .flatMap(family => family.structures)
+    return currentSystem.categories
+        .flatMap(category => category.structures)
         .filter(structure =>
             selectedIds.includes(structure.id)
         );
@@ -148,10 +232,10 @@ function generateCandidates(voicing = {}) {
 
     const candidates = [];
 
-    for (const family of currentSystem.families) {
-        const inversions = getSelectedInversions(family.id);
+    for (const category of currentSystem.categories) {
+        const inversions = getSelectedInversions(category.id);
 
-        for (const structure of family.structures) {
+        for (const structure of category.structures) {
             if (!structures.has(structure)) {
                 continue;
             }
@@ -196,7 +280,7 @@ function generateCandidates(voicing = {}) {
                         );
 
                         candidates.push({
-                            familyId: family.id,
+                            categoryId: category.id,
                             root,
                             rootStep,
                             structure,
@@ -242,22 +326,22 @@ function selectCandidate(
 
     let pool = candidates;
 
-    if (distribution === "family") {
+    if (distribution === "category") {
         pool = pick(
             groupCandidates(
                 pool,
-                candidate => candidate.familyId
+                candidate => candidate.categoryId
             )
         );
     }
 
     if (distribution === "structure" ||
-        distribution === "family") {
+        distribution === "category") {
         pool = pick(
             groupCandidates(
                 pool,
                 candidate => JSON.stringify([
-                    candidate.familyId,
+                    candidate.categoryId,
                     candidate.structure.id
                 ])
             )
@@ -360,11 +444,11 @@ function canFollow(candidate, previous, relationships, tuning) {
                 tuning
             ),
 
-        family: () =>
-            candidate.familyId === previous.familyId,
+        category: () =>
+            candidate.categoryId === previous.categoryId,
 
         structure: () =>
-            candidate.familyId === previous.familyId &&
+            candidate.categoryId === previous.categoryId &&
             candidate.structure.id === previous.structure.id,
 
         inversion: () =>
@@ -578,13 +662,13 @@ function getInversionBassIntervals(structure, tuning) {
     });
 }
 
-function getSelectedInversions(familyId) {
+function getSelectedInversions(categoryId) {
     return Array.from(
         document.querySelectorAll(
             'input[name="inversion"]:checked'
         )
     )
-    .filter(checkbox => checkbox.dataset.family === familyId)
+    .filter(checkbox => checkbox.dataset.category === categoryId)
     .map(checkbox => Number(checkbox.value));
 }
 
@@ -633,11 +717,11 @@ function getAnswerOptions() {
         selectedRoots.includes(pitch.step)
     );
 
-    const families = currentSystem.families.map(family => {
+    const categories = currentSystem.categories.map(category => {
         const selectedInversions =
-            getSelectedInversions(family.id);
+            getSelectedInversions(category.id);
 
-        const structures = family.structures
+        const structures = category.structures
             .filter(structure => selectedStructures.has(structure))
             .map(structure => {
                 const positions =
@@ -654,11 +738,11 @@ function getAnswerOptions() {
             .filter(structure => structure.inversions.length > 0);
 
         return {
-            id: family.id,
-            name: family.name,
+            id: category.id,
+            name: category.name,
             structures
         };
-    }).filter(family => family.structures.length > 0);
+    }).filter(category => category.structures.length > 0);
 
     const range = getPitchRange(tuning);
 
@@ -678,7 +762,7 @@ function getAnswerOptions() {
 
     return {
         roots,
-        families,
+        categories,
         registers,
         registerName: tuning.registers.name
     };
@@ -726,11 +810,11 @@ function getPitchClassSignature(steps, tuning) {
 function checkEventAnswer(event, answer) {
     const tuning = currentSystem.tuning;
 
-    const family = currentSystem.families.find(
-        item => item.id === answer.family
+    const category = currentSystem.categories.find(
+        item => item.id === answer.category
     );
 
-    const structure = family?.structures.find(
+    const structure = category?.structures.find(
         item => item.id === answer.structure
     );
 

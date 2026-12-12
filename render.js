@@ -53,22 +53,22 @@ function renderRegisters(tuning) {
     maximum.disabled = false;
 }
 
-function renderStructures(families) {
+function renderStructures(categories) {
     const container = document.getElementById("structures");
 
     container.replaceChildren();
 
-    families.forEach(family => {
+    categories.forEach(category => {
         const fieldset = document.createElement("details");
         fieldset.open = true;
 
         const legend = document.createElement("summary");
 
-        legend.textContent = family.name;
+        legend.textContent = category.name;
         fieldset.appendChild(legend);
 
         // Individual structure checkboxes
-        family.structures.forEach(structure => {
+        category.structures.forEach(structure => {
             const label = document.createElement("label");
             const checkbox = document.createElement("input");
 
@@ -91,14 +91,14 @@ function renderStructures(families) {
         );
 
         fieldset.appendChild(
-            renderFamilyInversions(family, currentSystem.tuning)
+            renderCategoryInversions(category, currentSystem.tuning)
         );
 
         container.appendChild(fieldset);
     });
 }
 
-function renderFamilyInversions(family, tuning) {
+function renderCategoryInversions(category, tuning) {
     const fieldset = document.createElement("details");
     fieldset.open = true;
 
@@ -109,7 +109,7 @@ function renderFamilyInversions(family, tuning) {
 
     const maxPositions = Math.max(
         0,
-        ...family.structures.map(structure =>
+        ...category.structures.map(structure =>
             getInversionBassIntervals(structure, tuning).length
         )
     );
@@ -121,7 +121,7 @@ function renderFamilyInversions(family, tuning) {
 
         checkbox.type = "checkbox";
         checkbox.name = "inversion";
-        checkbox.dataset.family = family.id;
+        checkbox.dataset.category = category.id;
         checkbox.value = i;
 //        checkbox.checked = i === 0;
         checkbox.checked = true;
@@ -297,7 +297,7 @@ function renderAnswerGrid(sequence, options, onPlay) {
             options.registerName
         );
 
-        const family = createSelect("answerFamily", "Family");
+        const category = createSelect("answerCategory", "Category");
         const structure = createSelect("answerStructure", "Structure");
         const inversion = createSelect("answerInversion", "Inversion");
 
@@ -320,24 +320,24 @@ function renderAnswerGrid(sequence, options, onPlay) {
             `Select ${options.registerName}`
         );
 
-        // Populate families
+        // Populate categories
         populateSelect(
-            family,
-            options.families.map(item => ({
+            category,
+            options.categories.map(item => ({
                 value: item.id,
                 label: item.name
             })),
-            "Select Family"
+            "Select Category"
         );
 
         function updateStructures() {
-            const selectedFamily = options.families.find(
-                item => item.id === family.value
+            const selectedCategory = options.categories.find(
+                item => item.id === category.value
             );
 
             populateSelect(
                 structure,
-                (selectedFamily?.structures || []).map(item => ({
+                (selectedCategory?.structures || []).map(item => ({
                     value: item.id,
                     label: item.name
                 })),
@@ -348,12 +348,12 @@ function renderAnswerGrid(sequence, options, onPlay) {
         }
 
         function updateInversions() {
-            const selectedFamily = options.families.find(
-                item => item.id === family.value
+            const selectedCategory = options.categories.find(
+                item => item.id === category.value
             );
 
             const selectedStructure =
-                selectedFamily?.structures.find(
+                selectedCategory?.structures.find(
                     item => item.id === structure.value
                 );
 
@@ -369,14 +369,14 @@ function renderAnswerGrid(sequence, options, onPlay) {
             );
         }
 
-        family.addEventListener("change", updateStructures);
+        category.addEventListener("change", updateStructures);
         structure.addEventListener("change", updateInversions);
 
         // Initialize cascading selections
         updateStructures();
 
         if (isReference) {
-            const correctFamily = options.families.find(item =>
+            const correctCategory = options.categories.find(item =>
                 item.structures.some(
                     structure => structure.id === event.structure.id
                 )
@@ -392,7 +392,7 @@ function renderAnswerGrid(sequence, options, onPlay) {
                 )
             );
 
-            family.value = correctFamily.id;
+            category.value = correctCategory.id;
             updateStructures();
 
             structure.value = event.structure.id;
@@ -403,7 +403,7 @@ function renderAnswerGrid(sequence, options, onPlay) {
             // Lock the known reference answers.
             root.disabled = true;
             register.disabled = true;
-            family.disabled = true;
+            category.disabled = true;
             structure.disabled = true;
             inversion.disabled = true;
         } else {
@@ -420,7 +420,7 @@ function renderAnswerGrid(sequence, options, onPlay) {
             check.addEventListener("click", () => {
                 if (root.value === "" ||
                     register.value === "" ||
-                    family.value === "" ||
+                    category.value === "" ||
                     structure.value === "" ||
                     inversion.value === "") {
                     fieldset.classList.remove("correct", "incorrect");
@@ -432,7 +432,7 @@ function renderAnswerGrid(sequence, options, onPlay) {
                 const answer = {
                     rootStep: Number(root.value),
                     register: Number(register.value),
-                    family: family.value,
+                    category: category.value,
                     structure: structure.value,
                     inversion: Number(inversion.value)
                 };

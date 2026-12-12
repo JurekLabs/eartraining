@@ -30,7 +30,7 @@
       "defaultMax": 5
     }
   },
-  "families": [
+  "categories": [
     {
       "id": "monads",
       "name": "Monads",

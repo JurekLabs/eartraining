@@ -53,7 +53,7 @@
                         <select id="distribution">
                             <option value="candidate">Uniform by Candidate</option>
                             <option value="structure">Uniform by Structure</option>
-                            <option value="family">Uniform by Family</option>
+                            <option value="category">Uniform by Category</option>
                         </select>
                     </div>
 
@@ -93,8 +93,8 @@
                             </div>
 
                             <div class="control">
-                                <label for="relationshipFamily">Family</label>
-                                <select id="relationshipFamily">
+                                <label for="relationshipCategory">Category</label>
+                                <select id="relationshipCategory">
                                     <option value="any">Unrestricted</option>
                                     <option value="different">Must Change</option>
                                     <option value="same">Must Stay the Same</option>
@@ -118,25 +118,6 @@
                                     <option value="same">Must Stay the Same</option>
                                 </select>
                             </div>
-                        </div>
-                    </details>
-
-                    <!-- Voicing Settings -->
-                    <details id="voicingSettings" open>
-                        <summary>Voicing</summary>
-
-                        <div class="control">
-                            <label for="voicingMode">Voicing Mode</label>
-                            <select id="voicingMode">
-                                <option value="defined">Defined Voicing</option>
-                                <option value="expanded">Expanded Voicing</option>
-                            </select>
-                        </div>
-
-                        <div class="control">
-                            <label for="maxVoicingSpan">Maximum Span (Steps)</label>
-                            <input id="maxVoicingSpan" type="number"
-                                   min="0" placeholder="Unlimited">
                         </div>
                     </details>
 
@@ -231,9 +212,16 @@
                 <details id="musicalSettings" open>
                     <summary>Musical Settings</summary>
 
-                    <div class="control">
-                        <label for="system">Musical System</label>
-                        <select id="system"></select>
+                    <div class="musical-selectors">
+                        <div class="control">
+                            <label for="tuning">Tuning System</label>
+                            <select id="tuning" disabled></select>
+                        </div>
+
+                        <div class="control">
+                            <label for="structureLibrary">Structure Library</label>
+                            <select id="structureLibrary" disabled></select>
+                        </div>
                     </div>
 
                     <!-- Available Roots -->
@@ -267,6 +255,25 @@
                         </div>
                     </details>
 
+                    <!-- Voicing Settings -->
+                    <details id="voicingSettings" open>
+                        <summary>Voicing</summary>
+
+                        <div class="control">
+                            <label for="voicingMode">Voicing Mode</label>
+                            <select id="voicingMode">
+                                <option value="defined">Defined Voicing</option>
+                                <option value="expanded">Expanded Voicing</option>
+                            </select>
+                        </div>
+
+                        <div class="control">
+                            <label for="maxVoicingSpan">Maximum Span (Steps)</label>
+                            <input id="maxVoicingSpan" type="number"
+                                   min="0" placeholder="Unlimited">
+                        </div>
+                    </details>
+
                     <!-- Harmonic Structures -->
                     <details id="harmonicSettings" open>
                         <summary>Harmonic Structures</summary>
@@ -280,7 +287,7 @@
                 <h2>Exercise</h2>
 
                 <div id="sequenceControls">
-                    <button id="generateSequence" type="button">
+                    <button id="generateSequence" type="button" disabled>
                         Generate Sequence
                     </button>
 
