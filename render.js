@@ -96,6 +96,19 @@ function renderStructures(categories) {
 
         container.appendChild(fieldset);
     });
+
+    // Global structure and inversion selection
+    const globalControls = document.createElement("div");
+
+    globalControls.appendChild(
+        createToggleAllButton(
+            container,
+            'input[name="structure"], input[name="inversion"]',
+            "All Structures and Inversions"
+        )
+    );
+
+    container.prepend(globalControls);
 }
 
 function renderCategoryInversions(category, tuning) {
@@ -146,7 +159,7 @@ function renderCategoryInversions(category, tuning) {
     return fieldset;
 }
 
-function createToggleAllButton(container, selector) {
+function createToggleAllButton(container, selector, text = "All") {
     const label = document.createElement("label");
     const master = document.createElement("input");
 
@@ -154,7 +167,7 @@ function createToggleAllButton(container, selector) {
 
     master.type = "checkbox";
 
-    label.append(master, "All");
+    label.append(master, text);
 
     const checkboxes = Array.from(
         container.querySelectorAll(selector)
@@ -181,8 +194,16 @@ function createToggleAllButton(container, selector) {
     }
 
     master.addEventListener("change", () => {
+        const checked = master.checked;
+
         checkboxes.forEach(checkbox => {
-            checkbox.checked = master.checked;
+            checkbox.checked = checked;
+        });
+
+        checkboxes.forEach(checkbox => {
+            checkbox.dispatchEvent(
+                new Event("change", { bubbles: true })
+            );
         });
 
         updateMaster();

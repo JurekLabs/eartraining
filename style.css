@@ -603,3 +603,21 @@ select:disabled {
     width: 100%;
     min-width: 0;
 }
+
+/* Configuration persistence */
+
+#settingsControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#settingsStatus {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+#settingsStatus:not(:empty) {
+    margin-top: 8px;
+}

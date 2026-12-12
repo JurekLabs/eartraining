@@ -20,7 +20,10 @@ function populateCatalog(select, entries) {
     }
 }
 
-async function loadMusicalCatalogs() {
+async function loadMusicalCatalogs(
+    preferredTuning = null,
+    preferredLibrary = null
+) {
     [tuningCatalog, structureCatalog] = await Promise.all([
         fetchMusicalJSON("tunings/index.json"),
         fetchMusicalJSON("structures/index.json")
@@ -29,14 +32,19 @@ async function loadMusicalCatalogs() {
     const select = document.getElementById("tuning");
     populateCatalog(select, tuningCatalog);
 
+    select.value = preferredSettingsOption(
+        select,
+        preferredTuning
+    );
+
     if (!select.value) {
         throw new Error("No tuning systems available.");
     }
 
-    await loadTuning(select.value);
+    await loadTuning(select.value, preferredLibrary);
 }
 
-async function loadTuning(id) {
+async function loadTuning(id, preferredLibrary = null) {
     selectedTuning = null;
 
     const librarySelect =
@@ -80,6 +88,11 @@ async function loadTuning(id) {
     );
 
     populateCatalog(librarySelect, compatible);
+
+    librarySelect.value = preferredSettingsOption(
+        librarySelect,
+        preferredLibrary
+    );
 
     if (!librarySelect.value) {
         throw new Error(

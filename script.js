@@ -24,6 +24,8 @@ document.getElementById("preview")
     });
 
 async function updateMusicalSettings(update) {
+    setSettingsControlsBusy(true);
+
     const tuning = document.getElementById("tuning");
     const library = document.getElementById("structureLibrary");
     const generate = document.getElementById("generateSequence");
@@ -57,6 +59,8 @@ async function updateMusicalSettings(update) {
         tuning.disabled = !tuning.options.length;
         library.disabled = !library.options.length;
         generate.disabled = currentSystem === null;
+
+        setSettingsControlsBusy(false);
     }
 }
 
@@ -192,4 +196,4 @@ document.getElementById("checkAll")
         });
     });
 
-updateMusicalSettings(loadMusicalCatalogs);
+initializeConfigurationPersistence();

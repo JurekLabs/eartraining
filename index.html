@@ -301,6 +301,23 @@
                 </details>
             </details>
 
+            <!-- Configuration Persistence -->
+            <div id="settingsControls">
+                <button id="saveSettings" type="button" disabled>
+                    Save Settings
+                </button>
+
+                <button id="loadSettings" type="button" disabled>
+                    Load Settings
+                </button>
+
+                <button id="resetSettings" type="button" disabled>
+                    Reset Settings
+                </button>
+            </div>
+
+            <div id="settingsStatus" role="status"></div>
+
             <!-- Exercise -->
             <section id="exercise">
                 <h2>Exercise</h2>
@@ -328,6 +345,8 @@
         <script src="audio.js" defer></script>
         <script src="functions.js" defer></script>
         <script src="render.js" defer></script>
+        <script src="storage.js" defer></script>
+        <script src="settings.js" defer></script>
         <script src="script.js" defer></script>
     </body>
 </html>
