@@ -99,8 +99,10 @@ function renderStructures(families) {
 }
 
 function renderFamilyInversions(family, tuning) {
-    const fieldset = document.createElement("fieldset");
-    const legend = document.createElement("legend");
+    const fieldset = document.createElement("details");
+    fieldset.open = true;
+
+    const legend = document.createElement("summary");
 
     legend.textContent = "Inversions";
     fieldset.appendChild(legend);
@@ -145,49 +147,54 @@ function renderFamilyInversions(family, tuning) {
 }
 
 function createToggleAllButton(container, selector) {
-    const button = document.createElement("button");
-    button.type = "button";
+    const label = document.createElement("label");
+    const master = document.createElement("input");
 
-    function getCheckboxes() {
-        return Array.from(
-            container.querySelectorAll(selector)
-        );
-    }
+    label.className = "toggle-all";
 
-    function updateButton() {
-        const checkboxes = getCheckboxes();
-        const allChecked = checkboxes.every(
+    master.type = "checkbox";
+
+    label.append(master, "All");
+
+    const checkboxes = Array.from(
+        container.querySelectorAll(selector)
+    );
+
+    function updateMaster() {
+        const checkedCount = checkboxes.filter(
             checkbox => checkbox.checked
-        );
+        ).length;
 
-        button.disabled = checkboxes.length === 0;
-        button.textContent = allChecked
+        master.disabled = checkboxes.length === 0;
+
+        master.checked =
+            checkboxes.length > 0 &&
+            checkedCount === checkboxes.length;
+
+        master.indeterminate =
+            checkedCount > 0 &&
+            checkedCount < checkboxes.length;
+
+        label.title = master.checked
             ? "Deselect All"
             : "Select All";
     }
 
-    button.addEventListener("click", () => {
-        const checkboxes = getCheckboxes();
-        const allChecked = checkboxes.every(
-            checkbox => checkbox.checked
-        );
-
+    master.addEventListener("change", () => {
         checkboxes.forEach(checkbox => {
-            checkbox.checked = !allChecked;
+            checkbox.checked = master.checked;
         });
 
-        updateButton();
+        updateMaster();
     });
 
-    container.addEventListener("change", event => {
-        if (event.target.matches(selector)) {
-            updateButton();
-        }
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", updateMaster);
     });
 
-    updateButton();
+    updateMaster();
 
-    return button;
+    return label;
 }
 
 function populateSelect(select, options, placeholder) {
@@ -215,17 +222,39 @@ function renderAnswerGrid(sequence, options, onPlay) {
     container.replaceChildren();
 
     sequence.forEach((event, index) => {
-        const fieldset = document.createElement("fieldset");
-        fieldset.dataset.event = index;
-
-        const legend = document.createElement("legend");
+        const fieldset = document.createElement("div");
         const isReference = index === 0;
 
-        legend.textContent = isReference
+        fieldset.classList.add("answer-event");
+        fieldset.dataset.event = index;
+        fieldset.setAttribute("role", "group");
+
+        if (isReference) {
+            fieldset.classList.add("reference-event");
+        }
+
+        const header = document.createElement("div");
+        header.className = "event-header";
+
+        const title = document.createElement("h3");
+        title.className = "event-title";
+        title.id = `eventTitle-${index}`;
+
+        title.textContent = isReference
             ? "Event 1 (Reference)"
             : `Event ${index + 1}`;
 
-        fieldset.appendChild(legend);
+        fieldset.setAttribute("aria-labelledby", title.id);
+
+        const actions = document.createElement("div");
+        actions.className = "event-actions";
+
+        header.append(title, actions);
+
+        const controls = document.createElement("div");
+        controls.className = "event-controls";
+
+        fieldset.append(header, controls);
 
         // Playback buttons
         const play = document.createElement("button");
@@ -244,17 +273,19 @@ function renderAnswerGrid(sequence, options, onPlay) {
             onPlay(event, true);
         });
 
-        fieldset.append(play, arpeggiate);
+//        fieldset.append(play, arpeggiate);
+        actions.append(play, arpeggiate);
 
         // Helper for creating labeled dropdowns
         function createSelect(name, text) {
             const label = document.createElement("label");
             const select = document.createElement("select");
 
+            label.className = "answer-control";
             select.name = name;
 
             label.append(text, select);
-            fieldset.appendChild(label);
+            controls.appendChild(label);
 
             return select;
         }
@@ -381,7 +412,10 @@ function renderAnswerGrid(sequence, options, onPlay) {
             check.textContent = "Check";
             check.dataset.checkAnswer = "true";
 
+//            const feedback = document.createElement("span");
             const feedback = document.createElement("span");
+            feedback.className = "answer-feedback";
+            feedback.setAttribute("role", "status");
 
             check.addEventListener("click", () => {
                 if (root.value === "" ||
@@ -389,6 +423,8 @@ function renderAnswerGrid(sequence, options, onPlay) {
                     family.value === "" ||
                     structure.value === "" ||
                     inversion.value === "") {
+                    fieldset.classList.remove("correct", "incorrect");
+                    fieldset.classList.add("incomplete");
                     feedback.textContent = "Incomplete";
                     return;
                 }
@@ -403,19 +439,28 @@ function renderAnswerGrid(sequence, options, onPlay) {
 
                 const correct = checkEventAnswer(event, answer);
 
+                fieldset.classList.remove("incomplete");
+                fieldset.classList.toggle("correct", correct);
+                fieldset.classList.toggle("incorrect", !correct);
+
                 feedback.textContent = correct
                     ? "Correct"
                     : "Incorrect";
             });
 
             fieldset.addEventListener("change", () => {
+                fieldset.classList.remove("correct", "incorrect", "incomplete");
                 feedback.textContent = "";
             });
 
-            fieldset.append(check, feedback);
+            const footer = document.createElement("div");
+            footer.className = "event-footer";
+
+            footer.append(feedback, check);
+
+            fieldset.appendChild(footer);
         }
 
         container.appendChild(fieldset);
     });
 }
-

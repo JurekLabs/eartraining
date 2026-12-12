@@ -47,8 +47,43 @@ document.getElementById("generateSequence")
                 throw new Error("Invalid number of events.");
             }
 
+            const distribution =
+                document.getElementById("distribution").value;
+
+            const relationships = {
+                sound: document.getElementById("relationshipSound").value,
+                root: document.getElementById("relationshipRoot").value,
+                register: document.getElementById("relationshipRegister").value,
+                family: document.getElementById("relationshipFamily").value,
+                structure: document.getElementById("relationshipStructure").value,
+                inversion: document.getElementById("relationshipInversion").value
+            };
+
+            const movement = {
+                root: getMovementSettings("root"),
+                bass: getMovementSettings("bass")
+            };
+
+            const maxVoicingSpan =
+                document.getElementById("maxVoicingSpan");
+
+            if (!maxVoicingSpan.checkValidity()) {
+                throw new Error("Invalid maximum voicing span.");
+            }
+
+            const voicing = {
+                mode: document.getElementById("voicingMode").value,
+                maxSpan: maxVoicingSpan.value === ""
+                    ? Infinity
+                    : maxVoicingSpan.valueAsNumber
+            };
+
             generatedSequence = generateSequence(
-                events.valueAsNumber
+                events.valueAsNumber,
+                distribution,
+                relationships,
+                movement,
+                voicing
             );
 
             renderAnswerGrid(

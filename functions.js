@@ -72,11 +72,79 @@ function getSelectedStructures() {
         );
 }
 
-function generateStructure() {
+function normalizeVoicing(rule = {}) {
+    const {
+        mode = "defined",
+        maxSpan = Infinity
+    } = rule;
+
+    if (!["defined", "expanded"].includes(mode) ||
+        (maxSpan !== Infinity &&
+            (!Number.isInteger(maxSpan) || maxSpan < 0))) {
+        throw new Error("Invalid voicing settings.");
+    }
+
+    return { mode, maxSpan };
+}
+
+function getVoicingVariants(intervals, tuning, rule) {
+    const bass = intervals[0];
+    const variants = new Map();
+
+    function addVariant(notes, expanded = false) {
+        const sorted = [...notes].sort((a, b) => a - b);
+
+        if (sorted[sorted.length - 1] - bass > rule.maxSpan) {
+            return;
+        }
+
+        // Avoid introducing exact unisons.
+        if (expanded &&
+            new Set(sorted).size !== sorted.length) {
+            return;
+        }
+
+        variants.set(sorted.join(","), sorted);
+    }
+
+    // Always consider the original defined voicing.
+    addVariant(intervals);
+
+    if (rule.mode === "expanded") {
+        function expand(index, notes) {
+            if (index === intervals.length) {
+                addVariant(notes, true);
+                return;
+            }
+
+            for (const shift of [0, tuning.divisions]) {
+                const note = intervals[index] + shift;
+
+                if (note - bass <= rule.maxSpan) {
+                    expand(index + 1, [...notes, note]);
+                }
+            }
+        }
+
+        // Preserve the bass and expand the remaining pitches.
+        expand(1, [bass]);
+    }
+
+    return [...variants.values()];
+}
+
+function generateCandidates(voicing = {}) {
     const tuning = currentSystem.tuning;
     const roots = getSelectedRoots();
     const structures = new Set(getSelectedStructures());
     const range = getPitchRange(tuning);
+
+    const rule = normalizeVoicing(voicing);
+
+    rule.maxSpan = Math.min(
+        rule.maxSpan,
+        range.max - range.min
+    );
 
     const candidates = [];
 
@@ -96,52 +164,124 @@ function generateStructure() {
                     continue;
                 }
 
-                const intervals = getInvertedIntervals(
+                const definedIntervals = getInvertedIntervals(
                     structure,
                     inversion,
                     tuning
                 );
 
-                for (
-                    let root = range.min - intervals[0];
-                    root <= range.max - intervals[0];
-                    root++
-                ) {
-                    const rootStep =
-                        ((root % tuning.divisions) +
-                        tuning.divisions) % tuning.divisions;
+                const variants = getVoicingVariants(
+                    definedIntervals,
+                    tuning,
+                    rule
+                );
 
-                    if (!roots.includes(rootStep)) {
-                        continue;
+                for (const intervals of variants) {
+                    for (
+                        let root = range.min - intervals[0];
+                        root <= range.max -
+                            intervals[intervals.length - 1];
+                        root++
+                    ) {
+                        const rootStep =
+                            ((root % tuning.divisions) +
+                            tuning.divisions) % tuning.divisions;
+
+                        if (!roots.includes(rootStep)) {
+                            continue;
+                        }
+
+                        const absoluteSteps = intervals.map(
+                            interval => root + interval
+                        );
+
+                        candidates.push({
+                            familyId: family.id,
+                            root,
+                            rootStep,
+                            structure,
+                            inversion,
+                            absoluteSteps,
+                            voicingMode: rule.mode
+                        });
                     }
-
-                    const absoluteSteps = intervals.map(
-                        interval => root + interval
-                    );
-
-                    if (!isStructureInRange(absoluteSteps, range)) {
-                        continue;
-                    }
-
-                    candidates.push({
-                        root,
-                        rootStep,
-                        structure,
-                        inversion,
-                        absoluteSteps
-                    });
                 }
             }
         }
     }
 
+    return candidates;
+}
+
+function groupCandidates(candidates, getKey) {
+    const groups = new Map();
+
+    for (const candidate of candidates) {
+        const key = getKey(candidate);
+
+        if (!groups.has(key)) {
+            groups.set(key, []);
+        }
+
+        groups.get(key).push(candidate);
+    }
+
+    return [...groups.values()];
+}
+
+function selectCandidate(
+    candidates,
+    distribution = "candidate"
+) {
     if (!candidates.length) {
         throw new Error("No valid structures available.");
     }
 
-    return candidates[
-        Math.floor(Math.random() * candidates.length)
-    ];
+    const pick = items =>
+        items[Math.floor(Math.random() * items.length)];
+
+    let pool = candidates;
+
+    if (distribution === "family") {
+        pool = pick(
+            groupCandidates(
+                pool,
+                candidate => candidate.familyId
+            )
+        );
+    }
+
+    if (distribution === "structure" ||
+        distribution === "family") {
+        pool = pick(
+            groupCandidates(
+                pool,
+                candidate => JSON.stringify([
+                    candidate.familyId,
+                    candidate.structure.id
+                ])
+            )
+        );
+    } else if (distribution !== "candidate") {
+        throw new Error("Invalid generation distribution.");
+    }
+
+    const candidate = pick(pool);
+
+    return {
+        ...candidate,
+        absoluteSteps: [...candidate.absoluteSteps]
+    };
+}
+
+function generateStructure(
+    distribution = "candidate",
+    voicing = {}
+) {
+    return selectCandidate(
+        generateCandidates(voicing),
+        distribution
+    );
 }
 
 function getStructureFrequencies(generated, tuning) {
@@ -193,15 +333,229 @@ function getAbsoluteFrequency(absoluteStep, tuning) {
     return getFrequency(step, register, tuning);
 }
 
-function generateSequence(events) {
+function hasSameSound(first, second) {
+    return first.absoluteSteps.length ===
+        second.absoluteSteps.length &&
+        first.absoluteSteps.every((step, index) =>
+            step === second.absoluteSteps[index]
+        );
+}
+
+function canFollow(candidate, previous, relationships, tuning) {
+    const comparisons = {
+        sound: () =>
+            hasSameSound(candidate, previous),
+
+        root: () =>
+            candidate.rootStep === previous.rootStep,
+
+        register: () =>
+            getSoundedRootRegister(
+                candidate.absoluteSteps,
+                candidate.rootStep,
+                tuning
+            ) === getSoundedRootRegister(
+                previous.absoluteSteps,
+                previous.rootStep,
+                tuning
+            ),
+
+        family: () =>
+            candidate.familyId === previous.familyId,
+
+        structure: () =>
+            candidate.familyId === previous.familyId &&
+            candidate.structure.id === previous.structure.id,
+
+        inversion: () =>
+            candidate.inversion === previous.inversion
+    };
+
+    return Object.entries(relationships).every(([property, mode]) => {
+        if (!Object.hasOwn(comparisons, property)) {
+            throw new Error(
+                `Invalid relationship property: ${property}`
+            );
+        }
+
+        if (mode === "any") {
+            return true;
+        }
+
+        if (mode === "same") {
+            return comparisons[property]();
+        }
+
+        if (mode === "different") {
+            return !comparisons[property]();
+        }
+
+        throw new Error(
+            `Invalid relationship mode: ${mode}`
+        );
+    });
+}
+
+function normalizeMovement(rule = {}) {
+    const {
+        direction = "any",
+        min = 0,
+        max = Infinity
+    } = rule;
+
+    if (!["any", "ascending", "descending"].includes(direction) ||
+        !Number.isInteger(min) ||
+        min < 0 ||
+        (max !== Infinity && !Number.isInteger(max)) ||
+        max < min) {
+        throw new Error("Invalid pitch movement settings.");
+    }
+
+    return { direction, min, max };
+}
+
+function matchesMovement(distance, rule) {
+    if (rule.direction === "ascending" && distance <= 0) {
+        return false;
+    }
+
+    if (rule.direction === "descending" && distance >= 0) {
+        return false;
+    }
+
+    const magnitude = Math.abs(distance);
+
+    return magnitude >= rule.min &&
+        magnitude <= rule.max;
+}
+
+function generateSequence(
+    events,
+    distribution = "candidate",
+    relationships = {},
+    movement = {},
+    voicing = {}
+) {
     if (!Number.isInteger(events) || events < 1) {
         throw new Error("Invalid number of events.");
     }
 
+    const rootRule = normalizeMovement(movement.root);
+    const bassRule = normalizeMovement(movement.bass);
+
+    const candidates = generateCandidates(voicing);
+    const tuning = currentSystem.tuning;
+
+    if (!candidates.length) {
+        throw new Error("No valid structures available.");
+    }
+
+    const isRestricted = rule =>
+        rule.direction !== "any" ||
+        rule.min !== 0 ||
+        rule.max !== Infinity;
+
+    const rootRestricted = isRestricted(rootRule);
+    const bassRestricted = isRestricted(bassRule);
+
+    const relationshipRestricted =
+        Object.values(relationships)
+            .some(mode => mode !== "any");
+
+    // Determine whether two events are compatible.
+    function compatible(next, previous) {
+        if (relationshipRestricted &&
+            !canFollow(next, previous, relationships, tuning)) {
+            return false;
+        }
+
+        if (rootRestricted) {
+            const distance =
+                getSoundedRootStep(
+                    next.absoluteSteps,
+                    next.rootStep,
+                    tuning
+                ) -
+                getSoundedRootStep(
+                    previous.absoluteSteps,
+                    previous.rootStep,
+                    tuning
+                );
+
+            if (!matchesMovement(distance, rootRule)) {
+                return false;
+            }
+        }
+
+        if (bassRestricted) {
+            const distance =
+                next.absoluteSteps[0] -
+                previous.absoluteSteps[0];
+
+            if (!matchesMovement(distance, bassRule)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Build pools of candidates capable of completing
+    // the required number of remaining events.
+    const pools = [candidates];
+
+    if (relationshipRestricted ||
+        rootRestricted ||
+        bassRestricted) {
+
+        for (let remaining = 1;
+             remaining < events;
+             remaining++) {
+
+            const previousPool = pools[pools.length - 1];
+
+            const viable = previousPool.filter(candidate =>
+                previousPool.some(next =>
+                    compatible(next, candidate)
+                )
+            );
+
+            if (!viable.length) {
+                throw new Error(
+                    "No sequence satisfies the selected " +
+                    "relationships and pitch movement."
+                );
+            }
+
+            // If the pool stops shrinking, additional
+            // viability calculations are unnecessary.
+            if (viable.length === previousPool.length) {
+                break;
+            }
+
+            pools.push(viable);
+        }
+    }
+
+    // Generate the sequence using viable candidates.
     const sequence = [];
 
     for (let i = 0; i < events; i++) {
-        sequence.push(generateStructure());
+        const remaining = events - i - 1;
+
+        let pool = pools[
+            Math.min(remaining, pools.length - 1)
+        ];
+
+        if (i > 0) {
+            pool = pool.filter(candidate =>
+                compatible(candidate, sequence[i - 1])
+            );
+        }
+
+        sequence.push(
+            selectCandidate(pool, distribution)
+        );
     }
 
     return sequence;
@@ -360,6 +714,15 @@ function playAnswerEvent(event, arpeggiated = false) {
     ).catch(console.error);
 }
 
+function getPitchClassSignature(steps, tuning) {
+    return steps.map(step =>
+        ((step % tuning.divisions) + tuning.divisions)
+        % tuning.divisions
+    )
+    .sort((a, b) => a - b)
+    .join(",");
+}
+
 function checkEventAnswer(event, answer) {
     const tuning = currentSystem.tuning;
 
@@ -371,7 +734,11 @@ function checkEventAnswer(event, answer) {
         item => item.id === answer.structure
     );
 
-    if (!structure) {
+    if (!structure ||
+        !Number.isInteger(answer.inversion) ||
+        answer.inversion < 0 ||
+        answer.inversion >=
+            getInversionBassIntervals(structure, tuning).length) {
         return false;
     }
 
@@ -381,7 +748,7 @@ function checkEventAnswer(event, answer) {
         tuning
     );
 
-    // Align the proposed structure with the actual bass.
+    // Align the proposed interpretation with the actual bass.
     const root = event.absoluteSteps[0] - intervals[0];
 
     const rootStep =
@@ -396,23 +763,36 @@ function checkEventAnswer(event, answer) {
         interval => root + interval
     );
 
-    const rootRegister = getSoundedRootRegister(
-        absoluteSteps,
-        rootStep,
-        tuning
-    );
+    if (event.voicingMode === "expanded") {
+        // Compare harmonic content independently of spacing.
+        if (getPitchClassSignature(absoluteSteps, tuning) !==
+            getPitchClassSignature(event.absoluteSteps, tuning)) {
+            return false;
+        }
+    } else {
+        // Preserve exact-pitch validation for defined voicings.
+        if (!hasSameSound(event, { absoluteSteps })) {
+            return false;
+        }
+    }
 
-    if (rootRegister !== answer.register) {
+    // Ensure the proposed root is actually sounding.
+    if (!event.absoluteSteps.some(step =>
+        ((step % tuning.divisions) + tuning.divisions)
+        % tuning.divisions === rootStep
+    )) {
         return false;
     }
 
-    return absoluteSteps.length === event.absoluteSteps.length &&
-        absoluteSteps.every(
-            (step, index) => step === event.absoluteSteps[index]
-        );
+    // Determine the root register from the actual voicing.
+    return getSoundedRootRegister(
+        event.absoluteSteps,
+        rootStep,
+        tuning
+    ) === answer.register;
 }
 
-function getSoundedRootRegister(absoluteSteps, rootStep, tuning) {
+function getSoundedRootStep(absoluteSteps, rootStep, tuning) {
     const root = absoluteSteps.find(step =>
         ((step % tuning.divisions) + tuning.divisions)
         % tuning.divisions === rootStep
@@ -422,5 +802,36 @@ function getSoundedRootRegister(absoluteSteps, rootStep, tuning) {
         throw new Error("Sounding root not found.");
     }
 
-    return Math.floor(root / tuning.divisions);
+    return root;
+}
+
+function getSoundedRootRegister(absoluteSteps, rootStep, tuning) {
+    return Math.floor(
+        getSoundedRootStep(absoluteSteps, rootStep, tuning)
+        / tuning.divisions
+    );
+}
+
+function getMovementSettings(prefix) {
+    const direction =
+        document.getElementById(`${prefix}Direction`);
+
+    const minimum =
+        document.getElementById(`${prefix}MinMovement`);
+
+    const maximum =
+        document.getElementById(`${prefix}MaxMovement`);
+
+    if (!minimum.checkValidity() ||
+        !maximum.checkValidity()) {
+        throw new Error("Invalid pitch movement settings.");
+    }
+
+    return {
+        direction: direction.value,
+        min: minimum.valueAsNumber,
+        max: maximum.value === ""
+            ? Infinity
+            : maximum.valueAsNumber
+    };
 }

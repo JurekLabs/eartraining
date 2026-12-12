@@ -1,74 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Ear</title>
-</head>
-<body>
-    <h1>Free Ear</h1>
-    <h2>A Universal Ear Trainer</h2>
-    <h3>Develop musical perception independently of keys, tuning systems, and harmonic conventions</h3>
-    <div>
-        <label for="bpm">Tempo (BPM)</label>
-        <input id="bpm" type="number" min="30" max="220" value="80" />
-        <label for="events">Number of Events</label>
-        <input id="events" type="number" min="1" max="16" value="4" />
-        <label for="tone">Tone</label>
-        <select id="tone">
-            <option value="triangle">Triangle</option>
-            <option value="sine">Sine</option>
-            <option value="sawtooth">Saw</option>
-            <option value="square">Square</option>
-            <option value="piano">Piano</option>
-        </select>
-        <label for="toneLength">Tone Length (%)</label>
-        <input id="toneLength" type="number"
-               min="10" max="100" value="100" />
-        <button id="preview" type="button">Preview</button>
-        <label for="system">Musical System</label>
-        <select id="system"></select>
-        <fieldset>
-            <legend>Available Roots</legend>
-            <div id="roots"></div>
-        </fieldset>
-        <fieldset>
-            <legend id="registerLegend">Register Range</legend>
-            <label id="minimumRegisterLabel" for="minimumRegister">
-                Minimum Register
-            </label>
-            <input id="minimumRegister" type="number" disabled />
-            <label id="maximumRegisterLabel" for="maximumRegister">
-                Maximum Register
-            </label>
-            <input id="maximumRegister" type="number" disabled />
-        </fieldset>
-        <details open>
-            <summary>Harmonic Structures</summary>
-            <div id="structures"></div>
-        </details>
-        <fieldset>
-            <legend>Sequence Testing</legend>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+              content="A configurable relative pitch trainer for pitch
+               and harmonic recognition without reliance on
+               keys or tonal centers.">
+        <title>Free Ear — A Universal Relative Pitch Trainer</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Free Ear</h1>
 
-            <button id="generateSequence" type="button">
-                Generate Sequence
-            </button>
+            <p class="subtitle">
+                A Universal Relative Pitch Trainer
+            </p>
 
-            <button id="playSequence" type="button" disabled>
-                Play Sequence
-            </button>
+            <p class="description">
+                Develop relative pitch independently of keys,
+                tuning systems, and harmonic conventions.
+            </p>
 
-            <button id="checkAll" type="button" disabled>
-                Check All
-            </button>
+            <p class="attribution">
+                by <a href="https://github.com/JurekLabs">JurekLabs</a>
+            </p>
+        </header>
 
-            <pre id="sequenceOutput"></pre>
-        </fieldset>
-    </div>
-    <div id="answerGrid"></div>
-    <script src="audio.js" defer></script>
-    <script src="functions.js" defer></script>
-    <script src="render.js" defer></script>
-    <script src="script.js" defer></script>
-</body>
+        <main>
+            <details id="configuration" open>
+                <summary>Configuration</summary>
+
+                <!-- Sequence Settings -->
+                <details id="sequenceSettings" open>
+                    <summary>Sequence Settings</summary>
+
+                    <div class="control">
+                        <label for="bpm">Tempo (BPM)</label>
+                        <input id="bpm" type="number"
+                               min="30" max="220" value="80" />
+                    </div>
+
+                    <div class="control">
+                        <label for="events">Number of Events</label>
+                        <input id="events" type="number"
+                               min="1" max="16" value="4" />
+                    </div>
+
+                    <div class="control">
+                        <label for="distribution">Probability Distribution</label>
+                        <select id="distribution">
+                            <option value="candidate">Uniform by Candidate</option>
+                            <option value="structure">Uniform by Structure</option>
+                            <option value="family">Uniform by Family</option>
+                        </select>
+                    </div>
+
+                    <details id="relationshipSettings" open>
+                        <summary>Event Relationships</summary>
+
+                        <p class="setting-description">
+                            Control how consecutive musical events relate to one another.
+                        </p>
+
+                        <div class="relationship-options">
+                            <div class="control">
+                                <label for="relationshipSound">Sounding Pitches</label>
+                                <select id="relationshipSound">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="different">Must Change</option>
+                                    <option value="same">Must Stay the Same</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="relationshipRoot">Root</label>
+                                <select id="relationshipRoot">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="different">Must Change</option>
+                                    <option value="same">Must Stay the Same</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="relationshipRegister">Root Register</label>
+                                <select id="relationshipRegister">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="different">Must Change</option>
+                                    <option value="same">Must Stay the Same</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="relationshipFamily">Family</label>
+                                <select id="relationshipFamily">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="different">Must Change</option>
+                                    <option value="same">Must Stay the Same</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="relationshipStructure">Structure</label>
+                                <select id="relationshipStructure">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="different">Must Change</option>
+                                    <option value="same">Must Stay the Same</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="relationshipInversion">Inversion</label>
+                                <select id="relationshipInversion">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="different">Must Change</option>
+                                    <option value="same">Must Stay the Same</option>
+                                </select>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Voicing Settings -->
+                    <details id="voicingSettings" open>
+                        <summary>Voicing</summary>
+
+                        <div class="control">
+                            <label for="voicingMode">Voicing Mode</label>
+                            <select id="voicingMode">
+                                <option value="defined">Defined Voicing</option>
+                                <option value="expanded">Expanded Voicing</option>
+                            </select>
+                        </div>
+
+                        <div class="control">
+                            <label for="maxVoicingSpan">Maximum Span (Steps)</label>
+                            <input id="maxVoicingSpan" type="number"
+                                   min="0" placeholder="Unlimited">
+                        </div>
+                    </details>
+
+                    <details id="movementSettings" open>
+                        <summary>Pitch Movement</summary>
+
+                        <p class="setting-description">
+                            Constrain movement between consecutive events
+                            in tuning-system steps.
+                        </p>
+
+                        <fieldset>
+                            <legend>Sounding Root Movement</legend>
+
+                            <div class="control">
+                                <label for="rootDirection">Direction</label>
+                                <select id="rootDirection">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="ascending">Ascending</option>
+                                    <option value="descending">Descending</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="rootMinMovement">Minimum Steps</label>
+                                <input id="rootMinMovement" type="number"
+                                       min="0" value="0" required>
+                            </div>
+
+                            <div class="control">
+                                <label for="rootMaxMovement">Maximum Steps</label>
+                                <input id="rootMaxMovement" type="number"
+                                       min="0" placeholder="Unlimited">
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Bass Movement</legend>
+
+                            <div class="control">
+                                <label for="bassDirection">Direction</label>
+                                <select id="bassDirection">
+                                    <option value="any">Unrestricted</option>
+                                    <option value="ascending">Ascending</option>
+                                    <option value="descending">Descending</option>
+                                </select>
+                            </div>
+
+                            <div class="control">
+                                <label for="bassMinMovement">Minimum Steps</label>
+                                <input id="bassMinMovement" type="number"
+                                       min="0" value="0" required>
+                            </div>
+
+                            <div class="control">
+                                <label for="bassMaxMovement">Maximum Steps</label>
+                                <input id="bassMaxMovement" type="number"
+                                       min="0" placeholder="Unlimited">
+                            </div>
+                        </fieldset>
+                    </details>
+
+                </details>
+
+                <!-- Sound Settings -->
+                <details id="soundSettings" open>
+                    <summary>Sound Settings</summary>
+
+                    <div class="control">
+                        <label for="tone">Tone</label>
+                        <select id="tone">
+                            <option value="triangle">Triangle</option>
+                            <option value="sine">Sine</option>
+                            <option value="sawtooth">Saw</option>
+                            <option value="square">Square</option>
+                            <option value="piano">Piano</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="toneLength">Tone Length (%)</label>
+                        <input id="toneLength" type="number"
+                               min="10" max="100" value="100" />
+                    </div>
+
+                    <button id="preview" type="button">
+                        Preview
+                    </button>
+                </details>
+
+                <!-- Musical Settings -->
+                <details id="musicalSettings" open>
+                    <summary>Musical Settings</summary>
+
+                    <div class="control">
+                        <label for="system">Musical System</label>
+                        <select id="system"></select>
+                    </div>
+
+                    <!-- Available Roots -->
+                    <details id="rootSettings" open>
+                        <summary>Available Roots</summary>
+                        <div id="roots"></div>
+                    </details>
+
+                    <!-- Register Range -->
+                    <details id="registerSettings" open>
+                        <summary id="registerLegend">
+                            Register Range
+                        </summary>
+
+                        <div class="control">
+                            <label id="minimumRegisterLabel"
+                                   for="minimumRegister">
+                                Minimum Register
+                            </label>
+                            <input id="minimumRegister"
+                                   type="number" disabled />
+                        </div>
+
+                        <div class="control">
+                            <label id="maximumRegisterLabel"
+                                   for="maximumRegister">
+                                Maximum Register
+                            </label>
+                            <input id="maximumRegister"
+                                   type="number" disabled />
+                        </div>
+                    </details>
+
+                    <!-- Harmonic Structures -->
+                    <details id="harmonicSettings" open>
+                        <summary>Harmonic Structures</summary>
+                        <div id="structures"></div>
+                    </details>
+                </details>
+            </details>
+
+            <!-- Exercise -->
+            <section id="exercise">
+                <h2>Exercise</h2>
+
+                <div id="sequenceControls">
+                    <button id="generateSequence" type="button">
+                        Generate Sequence
+                    </button>
+
+                    <button id="playSequence" type="button" disabled>
+                        Play Sequence
+                    </button>
+
+                    <button id="checkAll" type="button" disabled>
+                        Check All
+                    </button>
+                </div>
+
+                <div id="sequenceOutput" role="status"></div>
+
+                <div id="answerGrid"></div>
+            </section>
+        </main>
+
+        <script src="audio.js" defer></script>
+        <script src="functions.js" defer></script>
+        <script src="render.js" defer></script>
+        <script src="script.js" defer></script>
+    </body>
 </html>

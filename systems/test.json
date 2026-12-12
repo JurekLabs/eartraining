@@ -60,6 +60,30 @@
           "intervals": [0, 2]
         },
         {
+          "id": "m3",
+          "name": "Minor Third",
+          "symbol": "m3",
+          "intervals": [0, 3]
+        },
+        {
+          "id": "M3",
+          "name": "Minor Third",
+          "symbol": "M3",
+          "intervals": [0, 4]
+        },
+        {
+          "id": "P4",
+          "name": "Perfect Fourth",
+          "symbol": "P4",
+          "intervals": [0, 5]
+        },
+        {
+          "id": "d5",
+          "name": "Diminished Fifth",
+          "symbol": "d5",
+          "intervals": [0, 6]
+        },
+        {
           "id": "P5",
           "name": "Perfect Fifth",
           "symbol": "P5",
