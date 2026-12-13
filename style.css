@@ -456,6 +456,7 @@ select:disabled {
     margin: 0;
 }
 
+/*
 #roots {
     display: flex;
     flex-wrap: wrap;
@@ -479,11 +480,62 @@ select:disabled {
 #structures label {
     display: inline-flex;
     align-items: center;
-    /*gap: 6px;*/
     gap: 12px 20px;
     margin-bottom: 6px;
     margin-right: 12px;
     cursor: pointer;
+}
+*/
+
+/* Musical checkbox grids */
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    column-gap: 20px;
+    row-gap: 0;
+}
+
+/* Individual checkbox entries */
+
+.checkbox-grid > label {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 8px 0;
+
+    /*border-bottom: 1px solid var(--border);*/
+
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.checkbox-grid > label > input[type="checkbox"] {
+    margin-top: 3px;
+}
+
+/* Root selection */
+
+.checkbox-grid.root-options {
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+            min(100%, max(140px, calc((100% - 100px) / 6))),
+            1fr
+        )
+    );
+}
+
+/* Inversion selection */
+
+.checkbox-grid.inversion-options {
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 150px), 1fr));
 }
 
 input[type="checkbox"] {
@@ -620,4 +672,28 @@ select:disabled {
 
 #settingsStatus:not(:empty) {
     margin-top: 8px;
+}
+
+/* Master selection controls in collapsible headers */
+
+#harmonicSettings summary > .summary-toggle,
+#rootSettings summary > .summary-toggle {
+    float: right;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+    border: none;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#harmonicSettings summary > .summary-toggle:hover,
+#rootSettings summary > .summary-toggle:hover {
+    color: var(--text);
 }

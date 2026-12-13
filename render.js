@@ -1,7 +1,38 @@
+//function renderRoots(tuning) {
+//    const container = document.getElementById("roots");
+//
+//    container.replaceChildren();
+//
+//    tuning.pitches.forEach(pitch => {
+//        const label = document.createElement("label");
+//        const checkbox = document.createElement("input");
+//
+//        checkbox.type = "checkbox";
+//        checkbox.name = "root";
+//        checkbox.value = pitch.step;
+//        checkbox.checked = true;
+//
+//        label.append(
+//            checkbox,
+//            pitch.names.join(" / ")
+//        );
+//
+//        container.appendChild(label);
+//    });
+//
+//    container.prepend(
+//        createToggleAllButton(
+//            container,
+//            'input[name="root"]'
+//        )
+//    );
+//}
+
 function renderRoots(tuning) {
     const container = document.getElementById("roots");
 
     container.replaceChildren();
+    container.classList.add("checkbox-grid", "root-options");
 
     tuning.pitches.forEach(pitch => {
         const label = document.createElement("label");
@@ -20,11 +51,10 @@ function renderRoots(tuning) {
         container.appendChild(label);
     });
 
-    container.prepend(
-        createToggleAllButton(
-            container,
-            'input[name="root"]'
-        )
+    attachSummaryToggle(
+        document.querySelector("#rootSettings > summary"),
+        container,
+        'input[name="root"]'
     );
 }
 
@@ -60,12 +90,17 @@ function renderStructures(categories) {
 
     categories.forEach(category => {
         const fieldset = document.createElement("details");
-        fieldset.open = true;
+//        fieldset.open = true;
 
         const legend = document.createElement("summary");
 
         legend.textContent = category.name;
         fieldset.appendChild(legend);
+
+        const structureGrid = document.createElement("div");
+        structureGrid.className = "checkbox-grid structure-options";
+
+        fieldset.appendChild(structureGrid);
 
         // Individual structure checkboxes
         category.structures.forEach(structure => {
@@ -77,43 +112,63 @@ function renderStructures(categories) {
             checkbox.value = structure.id;
             checkbox.checked = true;
 
+//            label.append(checkbox, structure.name);
+//            fieldset.appendChild(label);
             label.append(checkbox, structure.name);
-            fieldset.appendChild(label);
+            structureGrid.appendChild(label);
         });
 
-        // Create toggle after checkboxes exist
-        fieldset.insertBefore(
-            createToggleAllButton(
-                fieldset,
-                'input[name="structure"]'
-            ),
-            legend.nextSibling
-        );
+//        // Create toggle after checkboxes exist
+//        fieldset.insertBefore(
+//            createToggleAllButton(
+//                fieldset,
+//                'input[name="structure"]'
+//            ),
+//            legend.nextSibling
+//        );
 
+//        fieldset.appendChild(
+//            renderCategoryInversions(category, currentSystem.tuning)
+//        );
+//
+//        container.appendChild(fieldset);
         fieldset.appendChild(
             renderCategoryInversions(category, currentSystem.tuning)
+        );
+
+        attachSummaryToggle(
+            legend,
+            fieldset,
+            'input[name="structure"], input[name="inversion"]'
         );
 
         container.appendChild(fieldset);
     });
 
     // Global structure and inversion selection
-    const globalControls = document.createElement("div");
+//    const globalControls = document.createElement("div");
+//
+//    globalControls.appendChild(
+//        createToggleAllButton(
+//            container,
+//            'input[name="structure"], input[name="inversion"]',
+//            "All Structures and Inversions"
+//        )
+//    );
+//
+//    container.prepend(globalControls);
 
-    globalControls.appendChild(
-        createToggleAllButton(
-            container,
-            'input[name="structure"], input[name="inversion"]',
-            "All Structures and Inversions"
-        )
+    // Global structure and inversion selection
+    attachSummaryToggle(
+        document.querySelector("#harmonicSettings > summary"),
+        container,
+        'input[name="structure"], input[name="inversion"]'
     );
-
-    container.prepend(globalControls);
 }
 
 function renderCategoryInversions(category, tuning) {
     const fieldset = document.createElement("details");
-    fieldset.open = true;
+//    fieldset.open = true;
 
     const legend = document.createElement("summary");
 
@@ -126,6 +181,11 @@ function renderCategoryInversions(category, tuning) {
             getInversionBassIntervals(structure, tuning).length
         )
     );
+
+    const inversionGrid = document.createElement("div");
+    inversionGrid.className = "checkbox-grid inversion-options";
+
+    fieldset.appendChild(inversionGrid);
 
     // Individual inversion checkboxes
     for (let i = 0; i < maxPositions; i++) {
@@ -144,16 +204,23 @@ function renderCategoryInversions(category, tuning) {
             i === 0 ? "Root Position" : `Inversion ${i}`
         );
 
-        fieldset.appendChild(label);
+//        fieldset.appendChild(label);
+        inversionGrid.appendChild(label);
     }
 
     // Create toggle after checkboxes exist
-    fieldset.insertBefore(
-        createToggleAllButton(
-            fieldset,
-            'input[name="inversion"]'
-        ),
-        legend.nextSibling
+//    fieldset.insertBefore(
+//        createToggleAllButton(
+//            fieldset,
+//            'input[name="inversion"]'
+//        ),
+//        legend.nextSibling
+//    );
+
+    attachSummaryToggle(
+        legend,
+        fieldset,
+        'input[name="inversion"]'
     );
 
     return fieldset;
@@ -216,6 +283,31 @@ function createToggleAllButton(container, selector, text = "All") {
     updateMaster();
 
     return label;
+}
+
+function attachSummaryToggle(summary, container, selector) {
+    // Remove any previous master control.
+    summary.querySelector(".summary-toggle")?.remove();
+
+    const toggle = createToggleAllButton(
+        container,
+        selector
+    );
+
+    toggle.classList.add("summary-toggle");
+
+    // Keep checkbox interaction separate from collapsing.
+    toggle.addEventListener("click", event => {
+        event.stopPropagation();
+    });
+
+    toggle.addEventListener("keydown", event => {
+        if (event.key === " " || event.key === "Enter") {
+            event.stopPropagation();
+        }
+    });
+
+    summary.appendChild(toggle);
 }
 
 function populateSelect(select, options, placeholder) {
