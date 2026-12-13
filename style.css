@@ -111,11 +111,17 @@ h2 {
     font-weight: 600;
 }
 
-#configuration {
+/* Main application sections */
+
+main > details {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 20px;
+}
+
+main > details + details {
+    margin-top: 16px;
 }
 
 summary {
@@ -133,7 +139,7 @@ summary:hover {
     color: var(--accent);
 }
 
-#configuration > summary {
+main > details > summary {
     font-size: 1.2rem;
     font-weight: 600;
 }
@@ -263,14 +269,6 @@ input:disabled,
 select:disabled {
     opacity: 0.45;
     cursor: default;
-}
-
-#exercise {
-    margin-top: 28px;
-}
-
-#exercise > h2 {
-    margin-bottom: 16px;
 }
 
 #sequenceControls {
@@ -807,4 +805,37 @@ legend > .help-trigger {
 
 .help-tooltip[hidden] {
     display: none;
+}
+
+/* About Free Ear */
+
+.about-content {
+    max-width: 850px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.about-content h3 {
+    margin: 24px 0 8px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.about-content h3:first-child {
+    margin-top: 0;
+}
+
+.about-content p + p {
+    margin-top: 12px;
+}
+
+.about-content ol {
+    margin: 8px 0 0;
+    padding-left: 24px;
+}
+
+.about-content li + li {
+    margin-top: 4px;
 }

@@ -29,6 +29,80 @@
         </header>
 
         <main>
+            <!-- About Free Ear -->
+            <details id="about">
+                <summary>About</summary>
+
+                <div class="about-content">
+                    <h3>Purpose</h3>
+
+                    <p>
+                        Free Ear is a configurable relative pitch trainer
+                        designed to develop the recognition of musical
+                        relationships independently of keys, tonal centers,
+                        tuning systems, and harmonic conventions.
+                    </p>
+
+                    <h3>Philosophy</h3>
+
+                    <p>
+                        Music is not confined to a particular tuning system,
+                        scale, or harmonic vocabulary. Free Ear approaches
+                        musical perception through the relationships between
+                        sounds rather than through a predetermined tonal
+                        framework.
+                    </p>
+
+                    <p>
+                        Tonality is neither required nor excluded.
+                        Conventional and unconventional musical structures
+                        are treated within the same generalized framework,
+                        allowing the listener to explore familiar and
+                        unfamiliar musical systems.
+                    </p>
+
+                    <h3>How It Works</h3>
+
+                    <p>
+                        Each exercise consists of a sequence of musical events.
+                        The first event provides a known reference, from which
+                        the remaining events can be identified through
+                        relative listening.
+                    </p>
+
+                    <p>
+                        Identify the root, root register, harmonic structure,
+                        and inversion of each event. Acoustically equivalent
+                        interpretations are accepted where applicable.
+                    </p>
+
+                    <h3>Configuration</h3>
+
+                    <p>
+                        Customize exercises by selecting tuning systems,
+                        structure libraries, available roots, pitch ranges,
+                        inversions, voicings, probability distributions,
+                        and relationships between consecutive events.
+                    </p>
+
+                    <p>
+                        Individual settings include contextual help.
+                        Configurations can be saved locally in your browser
+                        and restored during future sessions.
+                    </p>
+
+                    <h3>Getting Started</h3>
+
+                    <ol>
+                        <li>Choose your desired configuration.</li>
+                        <li>Generate a sequence of musical events.</li>
+                        <li>Listen to the reference and subsequent events.</li>
+                        <li>Identify each event using the answer controls.</li>
+                        <li>Check your answers and repeat as needed.</li>
+                    </ol>
+                </div>
+            </details>
+
             <details id="configuration">
                 <summary>Configuration</summary>
 
@@ -342,28 +416,29 @@
                         <div id="structures"></div>
                     </details>
                 </details>
+
+                <!-- Configuration Persistence -->
+                <div id="settingsControls">
+                    <button id="saveSettings" type="button" disabled>
+                        Save Settings
+                    </button>
+
+                    <button id="loadSettings" type="button" disabled>
+                        Load Settings
+                    </button>
+
+                    <button id="resetSettings" type="button" disabled>
+                        Reset Settings
+                    </button>
+                </div>
+
+                <div id="settingsStatus" role="status"></div>
+
             </details>
 
-            <!-- Configuration Persistence -->
-            <div id="settingsControls">
-                <button id="saveSettings" type="button" disabled>
-                    Save Settings
-                </button>
-
-                <button id="loadSettings" type="button" disabled>
-                    Load Settings
-                </button>
-
-                <button id="resetSettings" type="button" disabled>
-                    Reset Settings
-                </button>
-            </div>
-
-            <div id="settingsStatus" role="status"></div>
-
             <!-- Exercise -->
-            <section id="exercise">
-                <h2>Exercise</h2>
+            <details id="exercise">
+                <summary>Exercise</summary>
 
                 <div id="sequenceControls">
                     <button id="generateSequence" type="button" disabled>
@@ -382,7 +457,7 @@
                 <div id="sequenceOutput" role="status"></div>
 
                 <div id="answerGrid"></div>
-            </section>
+            </details>
         </main>
 
         <script src="audio.js" defer></script>
