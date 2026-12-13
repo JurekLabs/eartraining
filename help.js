@@ -1,21 +1,5 @@
 // Contextual help for Free Ear. No musical or persistence state is changed.
 (() => {
-    const sections = {
-        configuration: "Set the material, sequence rules and playback sound for future exercises. Expand the sections to change their settings, then generate a sequence.",
-        sequenceSettings: "Control the number and timing of events, their selection probabilities and the relationships between consecutive events.",
-        basicSettings: "Set the playback tempo and the total number of events, including the reference.",
-        probabilitySettings: "Choose how eligible candidates are weighted when each event is selected. This controls probabilities, not guaranteed quotas.",
-        relationshipSettings: "Require consecutive events to share or change particular properties. Unrestricted allows either. All selected rules must be satisfied together, including between the reference and the next event.",
-        movementSettings: "Limit the direction and distance of movement between consecutive sounding roots and bass pitches. Distances use steps of the selected tuning, not necessarily semitones.",
-        soundSettings: "Choose the synthesized tone and its duration. These affect playback, not harmonic identity or answer checking.",
-        musicalSettings: "Define which musical events may be generated: tuning, harmonic vocabulary, roots, pitch range, voicing and inversions.",
-        musicalSelectionSettings: "Choose a tuning system and a compatible structure library. Changing either clears the current exercise.",
-        rootSettings: "Choose pitch classes that may serve as harmonic roots. Other pitches can still occur within a structure. All selects or deselects every root.",
-        registerSettings: "Set the inclusive lowest and highest sounding pitches. Every note of every generated event must fit within this range, not just its root.",
-        voicingSettings: "Control the spacing of the notes within an event while preserving its harmonic content and inversion.",
-        harmonicSettings: "Choose the permitted structures and inversions. A structure needs at least one compatible selected inversion. All controls every structure and inversion in the library; a dash means only some are selected."
-    };
-
     const fields = {
         bpm: "Playback tempo in beats per minute. During sequence playback, one event begins on each beat. Arpeggiation plays one note per beat.",
         events: "Total number of events in an exercise, including the first, known reference. Four events means three events to identify.",
@@ -43,26 +27,6 @@
         voicingMode: "Defined Voicing uses the library's intervals and the engine's deterministic inversion voicing.\n\nExpanded Voicing also permits each non-bass pitch to rise by one tuning period, preserving the pitch-class content and bass. It does not add or omit notes or guarantee playable instrumental fingerings.",
         maxVoicingSpan: "Maximum distance from the bass to the highest sounding pitch, in tuning-system steps. Leave blank for no additional limit. This constrains spacing, not physical finger reach on an instrument."
     };
-
-    const legends = {
-        rootDirection: "Movement of the lowest sounding occurrence of the harmonic root, including register changes. This may differ from bass movement.",
-        bassDirection: "Movement of the lowest sounding pitch, whether or not it is the harmonic root.",
-        minimumPitch: "The lower endpoint is inclusive. Choose a note and its register independently of the enabled roots.",
-        maximumPitch: "The upper endpoint is inclusive. Choose a note and its register independently of the enabled roots."
-    };
-
-    const actions = {
-        preview: "Hear a reference tone at 440 Hz with the current tone, tempo and tone length.",
-        saveSettings: "Save the current configuration in this browser, replacing the previous saved configuration. It will be restored automatically on your next visit.",
-        loadSettings: "Restore the last explicitly saved configuration. Unsaved changes and the current exercise are discarded after confirmation.",
-        resetSettings: "Delete the saved configuration and reload the application defaults after confirmation. This does not clear unrelated stored data.",
-        generateSequence: "Generate a new exercise using the current settings. The first event is the known reference. If the constraints cannot be satisfied, an error is shown.",
-        playSequence: "Play every event in the generated exercise in order, using the current playback settings.",
-        checkAll: "Evaluate all non-reference answers. Incomplete answers are marked separately from incorrect answers."
-    };
-
-    const categoryHelp = "Select the structures to practice within this category, and their permitted inversions below. The header's All checkbox controls both structures and inversions in this category.";
-    const inversionHelp = "Select which inversion numbers are permitted in this category. Root Position places the root in the bass; other positions use distinct pitch classes from the structure definition. Not every structure supports every inversion.";
 
     const tooltip = document.createElement("div");
     tooltip.id = "freeEarHelpTooltip";
@@ -152,20 +116,10 @@
             if (active === button && pinned) hide();
             else show(button, text, true);
         });
-        // Do not let keyboard activation propagate to a disclosure header.
         button.addEventListener("keydown", event => {
             if (event.key === " " || event.key === "Enter") event.stopPropagation();
         });
         return button;
-    }
-
-    function attachHeading(heading, text) {
-        if (!heading || heading.querySelector(":scope > .help-trigger")) return;
-        const title = Array.from(heading.childNodes)
-            .filter(node => node.nodeType === Node.TEXT_NODE)
-            .map(node => node.textContent).join(" ").trim();
-        const master = heading.querySelector(":scope > .summary-toggle");
-        heading.insertBefore(makeTrigger(title || "Selection", text), master);
     }
 
     function attachLabel(id, text) {
@@ -178,49 +132,11 @@
         wrapper.append(label, makeTrigger(title, text));
     }
 
-    function attachAction(id, text) {
-        const action = document.getElementById(id);
-        if (!action || action.parentElement.classList.contains("help-action")) return;
-        const wrapper = document.createElement("span");
-        wrapper.className = "help-action";
-        if (id === "preview") wrapper.classList.add("help-preview");
-        action.before(wrapper);
-        wrapper.append(action, makeTrigger(action.textContent.trim(), text));
-    }
-
-    function refreshHeadings() {
-        for (const [id, text] of Object.entries(sections)) {
-            attachHeading(document.querySelector(`#${id} > summary`), text);
-        }
-        for (const [id, text] of Object.entries(legends)) {
-            const legend = document.getElementById(id)?.closest("fieldset")
-                ?.querySelector(":scope > legend");
-            attachHeading(legend, text);
-        }
-        const structures = document.getElementById("structures");
-        if (structures) {
-            for (const heading of structures.querySelectorAll("details > summary")) {
-                const isInversion = !!heading.parentElement.parentElement.closest("#structures details");
-                attachHeading(heading, isInversion ? inversionHelp : categoryHelp);
-            }
-        }
-    }
-
-    // Attach only to existing elements; no edits to their IDs or values.
+    // Help belongs only to individual configuration fields.
     for (const [id, text] of Object.entries(fields)) attachLabel(id, text);
-    for (const [id, text] of Object.entries(actions)) attachAction(id, text);
-    refreshHeadings();
 
-    // Tuning changes replace register heading text and rebuild categories.
-    // Reattach only missing icons, leaving checkbox and disclosure logic alone.
-    const configuration = document.getElementById("configuration");
-    if (configuration) {
-        new MutationObserver(() => {
-            if (active && !active.isConnected) hide();
-            refreshHeadings();
-        }).observe(configuration, { childList: true, subtree: true });
-        configuration.addEventListener("toggle", position, true);
-    }
+    document.getElementById("configuration")
+        ?.addEventListener("toggle", position, true);
 
     tooltip.addEventListener("pointerenter", () => clearTimeout(closeTimer));
     tooltip.addEventListener("pointerleave", () => {
