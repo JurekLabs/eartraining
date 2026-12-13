@@ -62,6 +62,15 @@ async function loadTuning(id, preferredLibrary = null) {
         input.disabled = true;
     }
 
+    for (const pitchId of [
+        "minimumPitch",
+        "maximumPitch"
+    ]) {
+        const select = document.getElementById(pitchId);
+        select.replaceChildren();
+        select.disabled = true;
+    }
+
     const entry = tuningCatalog.find(
         item => item.id === id
     );
@@ -391,27 +400,75 @@ function getAbsoluteStep(step, register, tuning) {
     return register * tuning.divisions + step;
 }
 
+//function getPitchRange(tuning) {
+//    const minimum = document.getElementById("minimumRegister");
+//    const maximum = document.getElementById("maximumRegister");
+//
+//    const min = minimum.valueAsNumber;
+//    const max = maximum.valueAsNumber;
+//
+//    if (!minimum.checkValidity() ||
+//        !maximum.checkValidity() ||
+//        !Number.isInteger(min) ||
+//        !Number.isInteger(max) ||
+//        min > max) {
+//        throw new Error("Invalid pitch range.");
+//    }
+//
+//    return {
+//        min: getAbsoluteStep(0, min, tuning),
+//        max: getAbsoluteStep(
+//            tuning.divisions - 1, max, tuning
+//        )
+//    };
+//}
+
 function getPitchRange(tuning) {
     const minimum = document.getElementById("minimumRegister");
     const maximum = document.getElementById("maximumRegister");
 
-    const min = minimum.valueAsNumber;
-    const max = maximum.valueAsNumber;
+    const minimumPitch = document.getElementById("minimumPitch");
+    const maximumPitch = document.getElementById("maximumPitch");
+
+    const minRegister = minimum.valueAsNumber;
+    const maxRegister = maximum.valueAsNumber;
+
+    const minStep = Number(minimumPitch.value);
+    const maxStep = Number(maximumPitch.value);
+
+    const validStep = step =>
+        tuning.pitches.some(pitch => pitch.step === step);
 
     if (!minimum.checkValidity() ||
         !maximum.checkValidity() ||
-        !Number.isInteger(min) ||
-        !Number.isInteger(max) ||
-        min > max) {
+        !Number.isInteger(minRegister) ||
+        !Number.isInteger(maxRegister) ||
+        minimumPitch.value === "" ||
+        maximumPitch.value === "" ||
+        !validStep(minStep) ||
+        !validStep(maxStep)) {
         throw new Error("Invalid pitch range.");
     }
 
-    return {
-        min: getAbsoluteStep(0, min, tuning),
-        max: getAbsoluteStep(
-            tuning.divisions - 1, max, tuning
-        )
-    };
+    const min = getAbsoluteStep(
+        minStep,
+        minRegister,
+        tuning
+    );
+
+    const max = getAbsoluteStep(
+        maxStep,
+        maxRegister,
+        tuning
+    );
+
+    if (min > max) {
+        throw new Error(
+            "Minimum pitch cannot exceed maximum pitch."
+        );
+    }
+
+    return { min, max };
 }
 
 function isStructureInRange(absoluteSteps, range) {

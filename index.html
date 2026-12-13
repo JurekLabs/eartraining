@@ -249,28 +249,71 @@
                         <div id="roots"></div>
                     </details>
 
-                    <!-- Register Range -->
+<!--                    &lt;!&ndash; Register Range &ndash;&gt;-->
+<!--                    <details id="registerSettings">-->
+<!--                        <summary id="registerLegend">-->
+<!--                            Register Range-->
+<!--                        </summary>-->
+
+<!--                        <div class="control">-->
+<!--                            <label id="minimumRegisterLabel"-->
+<!--                                   for="minimumRegister">-->
+<!--                                Minimum Register-->
+<!--                            </label>-->
+<!--                            <input id="minimumRegister"-->
+<!--                                   type="number" disabled />-->
+<!--                        </div>-->
+
+<!--                        <div class="control">-->
+<!--                            <label id="maximumRegisterLabel"-->
+<!--                                   for="maximumRegister">-->
+<!--                                Maximum Register-->
+<!--                            </label>-->
+<!--                            <input id="maximumRegister"-->
+<!--                                   type="number" disabled />-->
+<!--                        </div>-->
+<!--                    </details>-->
+
+                    <!-- Pitch Range -->
                     <details id="registerSettings">
-                        <summary id="registerLegend">
-                            Register Range
-                        </summary>
+                        <summary id="registerLegend">Pitch Range</summary>
 
-                        <div class="control">
-                            <label id="minimumRegisterLabel"
-                                   for="minimumRegister">
-                                Minimum Register
-                            </label>
-                            <input id="minimumRegister"
-                                   type="number" disabled />
-                        </div>
+                        <div class="pitch-range-options">
+                            <fieldset class="range-endpoint">
+                                <legend>Minimum Pitch</legend>
 
-                        <div class="control">
-                            <label id="maximumRegisterLabel"
-                                   for="maximumRegister">
-                                Maximum Register
-                            </label>
-                            <input id="maximumRegister"
-                                   type="number" disabled />
+                                <div class="control">
+                                    <label for="minimumPitch">Note</label>
+                                    <select id="minimumPitch" disabled></select>
+                                </div>
+
+                                <div class="control">
+                                    <label id="minimumRegisterLabel"
+                                           for="minimumRegister">
+                                        Register
+                                    </label>
+                                    <input id="minimumRegister"
+                                           type="number" disabled>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="range-endpoint">
+                                <legend>Maximum Pitch</legend>
+
+                                <div class="control">
+                                    <label for="maximumPitch">Note</label>
+                                    <select id="maximumPitch" disabled></select>
+                                </div>
+
+                                <div class="control">
+                                    <label id="maximumRegisterLabel"
+                                           for="maximumRegister">
+                                        Register
+                                    </label>
+                                    <input id="maximumRegister"
+                                           type="number" disabled>
+                                </div>
+                            </fieldset>
                         </div>
                     </details>
 

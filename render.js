@@ -58,11 +58,65 @@ function renderRoots(tuning) {
     );
 }
 
+//function renderRegisters(tuning) {
+//    const registers = tuning.registers;
+//
+//    const minimum = document.getElementById("minimumRegister");
+//    const maximum = document.getElementById("maximumRegister");
+//
+//    minimum.min = maximum.min = registers.min;
+//    minimum.max = maximum.max = registers.max;
+//
+//    minimum.value = registers.defaultMin;
+//    maximum.value = registers.defaultMax;
+//
+//    document.getElementById("registerLegend").textContent =
+//        `${registers.name} Range`;
+//
+//    document.getElementById("minimumRegisterLabel").textContent =
+//        `Minimum ${registers.name}`;
+//
+//    document.getElementById("maximumRegisterLabel").textContent =
+//        `Maximum ${registers.name}`;
+//
+//    minimum.disabled = false;
+//    maximum.disabled = false;
+//}
+
 function renderRegisters(tuning) {
     const registers = tuning.registers;
 
     const minimum = document.getElementById("minimumRegister");
     const maximum = document.getElementById("maximumRegister");
+
+    const minimumPitch = document.getElementById("minimumPitch");
+    const maximumPitch = document.getElementById("maximumPitch");
+
+    const pitches = [...tuning.pitches].sort(
+        (a, b) => a.step - b.step
+    );
+
+    // Populate both pitch selectors.
+    for (const select of [minimumPitch, maximumPitch]) {
+        select.replaceChildren();
+
+        for (const pitch of pitches) {
+            select.appendChild(
+                new Option(
+                    pitch.names.join(" / "),
+                    String(pitch.step)
+                )
+            );
+        }
+
+        select.disabled = false;
+    }
+
+    // Default to the entire register range.
+    minimumPitch.value = String(pitches[0].step);
+    maximumPitch.value = String(
+        pitches[pitches.length - 1].step
+    );
 
     minimum.min = maximum.min = registers.min;
     minimum.max = maximum.max = registers.max;
@@ -71,13 +125,13 @@ function renderRegisters(tuning) {
     maximum.value = registers.defaultMax;
 
     document.getElementById("registerLegend").textContent =
-        `${registers.name} Range`;
+        "Pitch Range";
 
     document.getElementById("minimumRegisterLabel").textContent =
-        `Minimum ${registers.name}`;
+        registers.name;
 
     document.getElementById("maximumRegisterLabel").textContent =
-        `Maximum ${registers.name}`;
+        registers.name;
 
     minimum.disabled = false;
     maximum.disabled = false;

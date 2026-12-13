@@ -13,8 +13,13 @@ const settingsFieldIds = [
 const optionalNumberFields = new Set([
     "rootMaxMovement", "bassMaxMovement", "maxVoicingSpan"
 ]);
-const settingsRegisterIds = ["minimumRegister", "maximumRegister"];
-
+//const settingsRegisterIds = ["minimumRegister", "maximumRegister"];
+const settingsRegisterIds = [
+    "minimumPitch",
+    "minimumRegister",
+    "maximumPitch",
+    "maximumRegister"
+];
 function settingsElement(id) {
     return document.getElementById(id);
 }
@@ -62,6 +67,8 @@ function captureConfiguration() {
             return [id, input.value];
         }));
     }
+
+    getPitchRange(currentSystem.tuning);
 
     return {
         version: settingsVersion,
@@ -111,8 +118,14 @@ function applySavedConfiguration(saved) {
             [id, settingsElement(id).value]
         ));
         restoreFields(settingsRegisterIds, saved.registers);
-        if (settingsElement("minimumRegister").valueAsNumber >
-            settingsElement("maximumRegister").valueAsNumber) {
+//        if (settingsElement("minimumRegister").valueAsNumber >
+//            settingsElement("maximumRegister").valueAsNumber) {
+//            restoreFields(settingsRegisterIds, originalRegisters);
+//            adjusted = true;
+//        }
+        try {
+            getPitchRange(currentSystem.tuning);
+        } catch (error) {
             restoreFields(settingsRegisterIds, originalRegisters);
             adjusted = true;
         }

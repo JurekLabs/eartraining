@@ -697,3 +697,32 @@ select:disabled {
 #rootSettings summary > .summary-toggle:hover {
     color: var(--text);
 }
+
+/* Pitch range */
+
+.pitch-range-options {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 12px;
+}
+
+.range-endpoint {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin: 0;
+}
+
+.range-endpoint .control {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+}
+
+.range-endpoint .control > select,
+.range-endpoint .control > input {
+    width: 100%;
+    min-width: 0;
+}
