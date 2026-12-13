@@ -1,0 +1,56 @@
+{
+  "id": "slendro-lipur-sih",
+  "name": "Slendro - Lipur Sih Model",
+  "type": "explicit",
+  "frequencyMultiplier": 2.055040272607073,
+  "divisions": 5,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "S1"
+      ],
+      "cents": 0
+    },
+    {
+      "step": 1,
+      "names": [
+        "S2"
+      ],
+      "cents": 273
+    },
+    {
+      "step": 2,
+      "names": [
+        "S3"
+      ],
+      "cents": 509
+    },
+    {
+      "step": 3,
+      "names": [
+        "S5"
+      ],
+      "cents": 733
+    },
+    {
+      "step": 4,
+      "names": [
+        "S6"
+      ],
+      "cents": 991
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Register",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "13-edt",
+  "name": "13-EDT (Bohlen-Pierce)",
+  "type": "equal",
+  "frequencyMultiplier": 3,
+  "divisions": 13,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "P0"
+      ]
+    },
+    {
+      "step": 1,
+      "names": [
+        "P1"
+      ]
+    },
+    {
+      "step": 2,
+      "names": [
+        "P2"
+      ]
+    },
+    {
+      "step": 3,
+      "names": [
+        "P3"
+      ]
+    },
+    {
+      "step": 4,
+      "names": [
+        "P4"
+      ]
+    },
+    {
+      "step": 5,
+      "names": [
+        "P5"
+      ]
+    },
+    {
+      "step": 6,
+      "names": [
+        "P6"
+      ]
+    },
+    {
+      "step": 7,
+      "names": [
+        "P7"
+      ]
+    },
+    {
+      "step": 8,
+      "names": [
+        "P8"
+      ]
+    },
+    {
+      "step": 9,
+      "names": [
+        "P9"
+      ]
+    },
+    {
+      "step": 10,
+      "names": [
+        "P10"
+      ]
+    },
+    {
+      "step": 11,
+      "names": [
+        "P11"
+      ]
+    },
+    {
+      "step": 12,
+      "names": [
+        "P12"
+      ]
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Tritave",
+    "min": 0,
+    "max": 6,
+    "defaultMin": 3,
+    "defaultMax": 4
+  }
+}

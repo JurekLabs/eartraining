@@ -1,0 +1,261 @@
+{
+  "id": "quarter-comma-meantone-example",
+  "name": "Quarter-Comma Meantone (Eb-G#) Example Structures",
+  "tuning": "quarter-comma-meantone",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "steps-0",
+          "name": "Single Pitch",
+          "symbol": "0",
+          "intervals": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "steps-0-1",
+          "name": "Steps 0-1",
+          "symbol": "0-1",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "steps-0-2",
+          "name": "Steps 0-2",
+          "symbol": "0-2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "steps-0-3",
+          "name": "Steps 0-3",
+          "symbol": "0-3",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "steps-0-4",
+          "name": "Steps 0-4",
+          "symbol": "0-4",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "steps-0-5",
+          "name": "Steps 0-5",
+          "symbol": "0-5",
+          "intervals": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "steps-0-6",
+          "name": "Steps 0-6",
+          "symbol": "0-6",
+          "intervals": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "steps-0-7",
+          "name": "Steps 0-7",
+          "symbol": "0-7",
+          "intervals": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "steps-0-8",
+          "name": "Steps 0-8",
+          "symbol": "0-8",
+          "intervals": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "steps-0-9",
+          "name": "Steps 0-9",
+          "symbol": "0-9",
+          "intervals": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "steps-0-10",
+          "name": "Steps 0-10",
+          "symbol": "0-10",
+          "intervals": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "steps-0-11",
+          "name": "Steps 0-11",
+          "symbol": "0-11",
+          "intervals": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "steps-0-12",
+          "name": "Steps 0-12",
+          "symbol": "0-12",
+          "intervals": [
+            0,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "steps-0-1-2",
+          "name": "Steps 0-1-2",
+          "symbol": "0-1-2",
+          "intervals": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "steps-0-2-4",
+          "name": "Steps 0-2-4",
+          "symbol": "0-2-4",
+          "intervals": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "id": "steps-0-3-6",
+          "name": "Steps 0-3-6",
+          "symbol": "0-3-6",
+          "intervals": [
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "id": "steps-0-3-7",
+          "name": "Steps 0-3-7",
+          "symbol": "0-3-7",
+          "intervals": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "id": "steps-0-4-7",
+          "name": "Steps 0-4-7",
+          "symbol": "0-4-7",
+          "intervals": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "id": "steps-0-4-8",
+          "name": "Steps 0-4-8",
+          "symbol": "0-4-8",
+          "intervals": [
+            0,
+            4,
+            8
+          ]
+        },
+        {
+          "id": "steps-0-5-7",
+          "name": "Steps 0-5-7",
+          "symbol": "0-5-7",
+          "intervals": [
+            0,
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tetrads",
+      "name": "Tetrads",
+      "structures": [
+        {
+          "id": "steps-0-3-6-9",
+          "name": "Steps 0-3-6-9",
+          "symbol": "0-3-6-9",
+          "intervals": [
+            0,
+            3,
+            6,
+            9
+          ]
+        },
+        {
+          "id": "steps-0-3-7-10",
+          "name": "Steps 0-3-7-10",
+          "symbol": "0-3-7-10",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "id": "steps-0-4-7-10",
+          "name": "Steps 0-4-7-10",
+          "symbol": "0-4-7-10",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "id": "steps-0-4-7-11",
+          "name": "Steps 0-4-7-11",
+          "symbol": "0-4-7-11",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ]
+        }
+      ]
+    }
+  ]
+}

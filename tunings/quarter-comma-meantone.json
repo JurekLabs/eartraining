@@ -1,0 +1,105 @@
+{
+  "id": "quarter-comma-meantone",
+  "name": "Quarter-Comma Meantone (Eb-G#)",
+  "type": "explicit",
+  "frequencyMultiplier": 2.0,
+  "divisions": 12,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ],
+      "cents": 0.0
+    },
+    {
+      "step": 1,
+      "names": [
+        "C#"
+      ],
+      "cents": 76.048999263
+    },
+    {
+      "step": 2,
+      "names": [
+        "D"
+      ],
+      "cents": 193.156856932
+    },
+    {
+      "step": 3,
+      "names": [
+        "Eb"
+      ],
+      "cents": 310.264714601
+    },
+    {
+      "step": 4,
+      "names": [
+        "E"
+      ],
+      "cents": 386.313713865
+    },
+    {
+      "step": 5,
+      "names": [
+        "F"
+      ],
+      "cents": 503.421571534
+    },
+    {
+      "step": 6,
+      "names": [
+        "F#"
+      ],
+      "cents": 579.470570797
+    },
+    {
+      "step": 7,
+      "names": [
+        "G"
+      ],
+      "cents": 696.578428466
+    },
+    {
+      "step": 8,
+      "names": [
+        "G#"
+      ],
+      "cents": 772.62742773
+    },
+    {
+      "step": 9,
+      "names": [
+        "A"
+      ],
+      "cents": 889.735285399
+    },
+    {
+      "step": 10,
+      "names": [
+        "Bb"
+      ],
+      "cents": 1006.843143068
+    },
+    {
+      "step": 11,
+      "names": [
+        "B"
+      ],
+      "cents": 1082.892142331
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "just-pentatonic",
+  "name": "Just Intonation Pentatonic",
+  "type": "explicit",
+  "frequencyMultiplier": 2,
+  "divisions": 5,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "P0"
+      ],
+      "cents": 0.0
+    },
+    {
+      "step": 1,
+      "names": [
+        "P1"
+      ],
+      "cents": 203.910001731
+    },
+    {
+      "step": 2,
+      "names": [
+        "P2"
+      ],
+      "cents": 386.313713865
+    },
+    {
+      "step": 3,
+      "names": [
+        "P3"
+      ],
+      "cents": 701.955000865
+    },
+    {
+      "step": 4,
+      "names": [
+        "P4"
+      ],
+      "cents": 884.358712999
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

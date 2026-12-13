@@ -1,0 +1,112 @@
+{
+  "id": "bohlen-pierce-ji",
+  "name": "Bohlen-Pierce Just Intonation",
+  "type": "explicit",
+  "frequencyMultiplier": 3,
+  "divisions": 13,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "P0"
+      ],
+      "cents": 0.0
+    },
+    {
+      "step": 1,
+      "names": [
+        "P1"
+      ],
+      "cents": 133.237574866
+    },
+    {
+      "step": 2,
+      "names": [
+        "P2"
+      ],
+      "cents": 301.846520395
+    },
+    {
+      "step": 3,
+      "names": [
+        "P3"
+      ],
+      "cents": 435.084095262
+    },
+    {
+      "step": 4,
+      "names": [
+        "P4"
+      ],
+      "cents": 582.512192604
+    },
+    {
+      "step": 5,
+      "names": [
+        "P5"
+      ],
+      "cents": 736.930615657
+    },
+    {
+      "step": 6,
+      "names": [
+        "P6"
+      ],
+      "cents": 884.358712999
+    },
+    {
+      "step": 7,
+      "names": [
+        "P7"
+      ],
+      "cents": 1017.596287866
+    },
+    {
+      "step": 8,
+      "names": [
+        "P8"
+      ],
+      "cents": 1165.024385209
+    },
+    {
+      "step": 9,
+      "names": [
+        "P9"
+      ],
+      "cents": 1319.442808261
+    },
+    {
+      "step": 10,
+      "names": [
+        "P10"
+      ],
+      "cents": 1466.870905604
+    },
+    {
+      "step": 11,
+      "names": [
+        "P11"
+      ],
+      "cents": 1600.10848047
+    },
+    {
+      "step": 12,
+      "names": [
+        "P12"
+      ],
+      "cents": 1768.717425999
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Tritave",
+    "min": 0,
+    "max": 6,
+    "defaultMin": 3,
+    "defaultMax": 4
+  }
+}

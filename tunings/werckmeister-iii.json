@@ -1,0 +1,105 @@
+{
+  "id": "werckmeister-iii",
+  "name": "Werckmeister III",
+  "type": "explicit",
+  "frequencyMultiplier": 2.0,
+  "divisions": 12,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ],
+      "cents": 0
+    },
+    {
+      "step": 1,
+      "names": [
+        "C#"
+      ],
+      "cents": 90.224995673
+    },
+    {
+      "step": 2,
+      "names": [
+        "D"
+      ],
+      "cents": 192.179996538
+    },
+    {
+      "step": 3,
+      "names": [
+        "Eb"
+      ],
+      "cents": 294.134997404
+    },
+    {
+      "step": 4,
+      "names": [
+        "E"
+      ],
+      "cents": 390.224995673
+    },
+    {
+      "step": 5,
+      "names": [
+        "F"
+      ],
+      "cents": 498.044999135
+    },
+    {
+      "step": 6,
+      "names": [
+        "F#"
+      ],
+      "cents": 588.269994808
+    },
+    {
+      "step": 7,
+      "names": [
+        "G"
+      ],
+      "cents": 696.089998269
+    },
+    {
+      "step": 8,
+      "names": [
+        "G#"
+      ],
+      "cents": 792.179996538
+    },
+    {
+      "step": 9,
+      "names": [
+        "A"
+      ],
+      "cents": 888.269994808
+    },
+    {
+      "step": 10,
+      "names": [
+        "Bb"
+      ],
+      "cents": 996.089998269
+    },
+    {
+      "step": 11,
+      "names": [
+        "B"
+      ],
+      "cents": 1092.179996538
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

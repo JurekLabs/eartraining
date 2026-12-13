@@ -87,6 +87,8 @@ async function loadTuning(id, preferredLibrary = null) {
         throw new Error("Tuning ID does not match its catalog.");
     }
 
+    validateTuning(tuning);
+
     selectedTuning = tuning;
 
     renderRoots(tuning);
@@ -142,7 +144,134 @@ async function loadStructureLibrary(id) {
     renderStructures(currentSystem.categories);
 }
 
+function validateTuning(tuning) {
+    const {
+        type = "equal",
+        frequencyMultiplier,
+        divisions,
+        pitches,
+        reference,
+        registers
+    } = tuning;
+
+    const invalid = message => {
+        throw new Error(`Invalid tuning: ${message}`);
+    };
+
+    if (!["equal", "explicit"].includes(type)) {
+        invalid("unknown tuning type.");
+    }
+
+    if (!Number.isSafeInteger(divisions) || divisions < 1 ||
+        !Number.isFinite(frequencyMultiplier) ||
+        frequencyMultiplier <= 1) {
+        invalid("invalid divisions or frequency multiplier.");
+    }
+
+    if (!Array.isArray(pitches) || pitches.length !== divisions) {
+        invalid("one pitch definition is required per division.");
+    }
+
+    if (pitches.some(pitch => !pitch || typeof pitch !== "object")) {
+        invalid("invalid pitch definition.");
+    }
+
+    const ordered = [...pitches].sort((a, b) => a.step - b.step);
+
+    for (let i = 0; i < divisions; i++) {
+        const pitch = ordered[i];
+
+        if (pitch.step !== i ||
+            !Array.isArray(pitch.names) || !pitch.names.length ||
+            !pitch.names.every(name =>
+                typeof name === "string" && name.trim() !== "")) {
+            invalid("invalid pitch steps or names.");
+        }
+    }
+
+    if (!reference ||
+        !Number.isInteger(reference.step) ||
+        reference.step < 0 || reference.step >= divisions ||
+        !Number.isInteger(reference.octave) ||
+        !Number.isFinite(reference.frequency) ||
+        reference.frequency <= 0) {
+        invalid("invalid reference pitch.");
+    }
+
+    if (!registers ||
+        typeof registers.name !== "string" ||
+        !registers.name.trim() ||
+        ![registers.min, registers.max,
+          registers.defaultMin, registers.defaultMax]
+            .every(Number.isInteger) ||
+        registers.min > registers.defaultMin ||
+        registers.defaultMin > registers.defaultMax ||
+        registers.defaultMax > registers.max) {
+        invalid("invalid register range.");
+    }
+
+    if (type === "explicit") {
+        const periodCents =
+            1200 * Math.log2(frequencyMultiplier);
+
+        let previous = -Infinity;
+
+        for (let i = 0; i < divisions; i++) {
+            const cents = ordered[i].cents;
+
+            if (!Number.isFinite(cents) ||
+                (i === 0 && cents !== 0) ||
+                cents <= previous ||
+                cents >= periodCents) {
+                invalid("pitch positions must start at 0 cents " +
+                    "and increase strictly within one period.");
+            }
+
+            previous = cents;
+        }
+    }
+}
+
+//function getFrequency(step, octave, tuning) {
+//    const distance =
+//        (octave - tuning.reference.octave) * tuning.divisions +
+//        step - tuning.reference.step;
+//
+//    return tuning.reference.frequency *
+//        Math.pow(
+//            tuning.frequencyMultiplier,
+//            distance / tuning.divisions
+//        );
+//}
+
 function getFrequency(step, octave, tuning) {
+    if (tuning.type === "explicit") {
+        const periodOffset =
+            Math.floor(step / tuning.divisions);
+
+        const pitchStep =
+            step - periodOffset * tuning.divisions;
+
+        const pitch = tuning.pitches.find(
+            p => p.step === pitchStep
+        );
+
+        const referencePitch = tuning.pitches.find(
+            p => p.step === tuning.reference.step
+        );
+
+        const periods =
+            octave + periodOffset - tuning.reference.octave;
+
+        const cents =
+            pitch.cents - referencePitch.cents;
+
+        return tuning.reference.frequency *
+            Math.pow(tuning.frequencyMultiplier, periods) *
+            Math.pow(2, cents / 1200);
+    }
+
+    // Existing equal-tuning calculation.
     const distance =
         (octave - tuning.reference.octave) * tuning.divisions +
         step - tuning.reference.step;

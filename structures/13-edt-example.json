@@ -1,0 +1,228 @@
+{
+  "id": "13-edt-example",
+  "name": "13-EDT Example Structures",
+  "tuning": "13-edt",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "dyad-1",
+          "name": "1 step",
+          "symbol": "1",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "dyad-2",
+          "name": "2 steps",
+          "symbol": "2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "dyad-3",
+          "name": "3 steps",
+          "symbol": "3",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "dyad-4",
+          "name": "4 steps",
+          "symbol": "4",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "dyad-5",
+          "name": "5 steps",
+          "symbol": "5",
+          "intervals": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "dyad-6",
+          "name": "6 steps",
+          "symbol": "6",
+          "intervals": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "dyad-7",
+          "name": "7 steps",
+          "symbol": "7",
+          "intervals": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "dyad-8",
+          "name": "8 steps",
+          "symbol": "8",
+          "intervals": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "dyad-9",
+          "name": "9 steps",
+          "symbol": "9",
+          "intervals": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "dyad-10",
+          "name": "10 steps",
+          "symbol": "10",
+          "intervals": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "dyad-11",
+          "name": "11 steps",
+          "symbol": "11",
+          "intervals": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "dyad-12",
+          "name": "12 steps",
+          "symbol": "12",
+          "intervals": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "dyad-13",
+          "name": "Tritave",
+          "symbol": "13",
+          "intervals": [
+            0,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "steps-0-6-10",
+          "name": "Steps 0-6-10",
+          "symbol": "0-6-10",
+          "intervals": [
+            0,
+            6,
+            10
+          ]
+        },
+        {
+          "id": "steps-0-4-10",
+          "name": "Steps 0-4-10",
+          "symbol": "0-4-10",
+          "intervals": [
+            0,
+            4,
+            10
+          ]
+        },
+        {
+          "id": "steps-0-3-7",
+          "name": "Steps 0-3-7",
+          "symbol": "0-3-7",
+          "intervals": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "id": "steps-0-4-8",
+          "name": "Steps 0-4-8",
+          "symbol": "0-4-8",
+          "intervals": [
+            0,
+            4,
+            8
+          ]
+        },
+        {
+          "id": "steps-0-3-6",
+          "name": "Steps 0-3-6",
+          "symbol": "0-3-6",
+          "intervals": [
+            0,
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tetrads",
+      "name": "Tetrads",
+      "structures": [
+        {
+          "id": "steps-0-3-6-10",
+          "name": "Steps 0-3-6-10",
+          "symbol": "0-3-6-10",
+          "intervals": [
+            0,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "id": "steps-0-4-7-10",
+          "name": "Steps 0-4-7-10",
+          "symbol": "0-4-7-10",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

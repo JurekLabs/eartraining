@@ -1,0 +1,70 @@
+{
+  "id": "just-diatonic",
+  "name": "Just Intonation Diatonic",
+  "type": "explicit",
+  "frequencyMultiplier": 2.0,
+  "divisions": 7,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ],
+      "cents": 0.0
+    },
+    {
+      "step": 1,
+      "names": [
+        "D"
+      ],
+      "cents": 203.910001731
+    },
+    {
+      "step": 2,
+      "names": [
+        "E"
+      ],
+      "cents": 386.313713865
+    },
+    {
+      "step": 3,
+      "names": [
+        "F"
+      ],
+      "cents": 498.044999135
+    },
+    {
+      "step": 4,
+      "names": [
+        "G"
+      ],
+      "cents": 701.955000865
+    },
+    {
+      "step": 5,
+      "names": [
+        "A"
+      ],
+      "cents": 884.358712999
+    },
+    {
+      "step": 6,
+      "names": [
+        "B"
+      ],
+      "cents": 1088.26871473
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

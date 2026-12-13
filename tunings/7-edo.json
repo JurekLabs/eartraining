@@ -1,0 +1,63 @@
+{
+  "id": "7-edo",
+  "name": "7-Tone Equal Temperament",
+  "type": "equal",
+  "frequencyMultiplier": 2,
+  "divisions": 7,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "P0"
+      ]
+    },
+    {
+      "step": 1,
+      "names": [
+        "P1"
+      ]
+    },
+    {
+      "step": 2,
+      "names": [
+        "P2"
+      ]
+    },
+    {
+      "step": 3,
+      "names": [
+        "P3"
+      ]
+    },
+    {
+      "step": 4,
+      "names": [
+        "P4"
+      ]
+    },
+    {
+      "step": 5,
+      "names": [
+        "P5"
+      ]
+    },
+    {
+      "step": 6,
+      "names": [
+        "P6"
+      ]
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

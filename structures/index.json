@@ -22,5 +22,89 @@
     "name": "24-EDO Example Structures",
     "file": "24-edo-example.json",
     "tuning": "24-edo"
+  },
+  {
+    "id": "5-edo-example",
+    "name": "5-EDO Example Structures",
+    "file": "5-edo-example.json",
+    "tuning": "5-edo"
+  },
+  {
+    "id": "7-edo-example",
+    "name": "7-EDO Example Structures",
+    "file": "7-edo-example.json",
+    "tuning": "7-edo"
+  },
+  {
+    "id": "31-edo-example",
+    "name": "31-EDO Example Structures",
+    "file": "31-edo-example.json",
+    "tuning": "31-edo"
+  },
+  {
+    "id": "53-edo-example",
+    "name": "53-EDO Example Structures",
+    "file": "53-edo-example.json",
+    "tuning": "53-edo"
+  },
+  {
+    "id": "13-edt-example",
+    "name": "13-EDT Example Structures",
+    "file": "13-edt-example.json",
+    "tuning": "13-edt"
+  },
+  {
+    "id": "just-pentatonic-example",
+    "name": "Just Pentatonic Example Structures",
+    "file": "just-pentatonic-example.json",
+    "tuning": "just-pentatonic"
+  },
+  {
+    "id": "just-diatonic-example",
+    "name": "Just Intonation Diatonic Example Structures",
+    "file": "just-diatonic-example.json",
+    "tuning": "just-diatonic"
+  },
+  {
+    "id": "just-5-limit-example",
+    "name": "5-Limit Just Intonation (C-based) Example Structures",
+    "file": "just-5-limit-example.json",
+    "tuning": "just-5-limit"
+  },
+  {
+    "id": "pythagorean-example",
+    "name": "Pythagorean Tuning (Eb-G#) Example Structures",
+    "file": "pythagorean-example.json",
+    "tuning": "pythagorean"
+  },
+  {
+    "id": "quarter-comma-meantone-example",
+    "name": "Quarter-Comma Meantone (Eb-G#) Example Structures",
+    "file": "quarter-comma-meantone-example.json",
+    "tuning": "quarter-comma-meantone"
+  },
+  {
+    "id": "werckmeister-iii-example",
+    "name": "Werckmeister III Example Structures",
+    "file": "werckmeister-iii-example.json",
+    "tuning": "werckmeister-iii"
+  },
+  {
+    "id": "slendro-lipur-sih-example",
+    "name": "Slendro - Lipur Sih Model Example Structures",
+    "file": "slendro-lipur-sih-example.json",
+    "tuning": "slendro-lipur-sih"
+  },
+  {
+    "id": "pelog-lipur-sih-example",
+    "name": "Pelog - Lipur Sih Model Example Structures",
+    "file": "pelog-lipur-sih-example.json",
+    "tuning": "pelog-lipur-sih"
+  },
+  {
+    "id": "bohlen-pierce-ji-example",
+    "name": "Bohlen-Pierce Just Intonation Example Structures",
+    "file": "bohlen-pierce-ji-example.json",
+    "tuning": "bohlen-pierce-ji"
   }
 ]

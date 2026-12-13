@@ -1,0 +1,339 @@
+{
+  "id": "53-edo",
+  "name": "53-Tone Equal Temperament",
+  "type": "equal",
+  "frequencyMultiplier": 2,
+  "divisions": 53,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "P0"
+      ]
+    },
+    {
+      "step": 1,
+      "names": [
+        "P1"
+      ]
+    },
+    {
+      "step": 2,
+      "names": [
+        "P2"
+      ]
+    },
+    {
+      "step": 3,
+      "names": [
+        "P3"
+      ]
+    },
+    {
+      "step": 4,
+      "names": [
+        "P4"
+      ]
+    },
+    {
+      "step": 5,
+      "names": [
+        "P5"
+      ]
+    },
+    {
+      "step": 6,
+      "names": [
+        "P6"
+      ]
+    },
+    {
+      "step": 7,
+      "names": [
+        "P7"
+      ]
+    },
+    {
+      "step": 8,
+      "names": [
+        "P8"
+      ]
+    },
+    {
+      "step": 9,
+      "names": [
+        "P9"
+      ]
+    },
+    {
+      "step": 10,
+      "names": [
+        "P10"
+      ]
+    },
+    {
+      "step": 11,
+      "names": [
+        "P11"
+      ]
+    },
+    {
+      "step": 12,
+      "names": [
+        "P12"
+      ]
+    },
+    {
+      "step": 13,
+      "names": [
+        "P13"
+      ]
+    },
+    {
+      "step": 14,
+      "names": [
+        "P14"
+      ]
+    },
+    {
+      "step": 15,
+      "names": [
+        "P15"
+      ]
+    },
+    {
+      "step": 16,
+      "names": [
+        "P16"
+      ]
+    },
+    {
+      "step": 17,
+      "names": [
+        "P17"
+      ]
+    },
+    {
+      "step": 18,
+      "names": [
+        "P18"
+      ]
+    },
+    {
+      "step": 19,
+      "names": [
+        "P19"
+      ]
+    },
+    {
+      "step": 20,
+      "names": [
+        "P20"
+      ]
+    },
+    {
+      "step": 21,
+      "names": [
+        "P21"
+      ]
+    },
+    {
+      "step": 22,
+      "names": [
+        "P22"
+      ]
+    },
+    {
+      "step": 23,
+      "names": [
+        "P23"
+      ]
+    },
+    {
+      "step": 24,
+      "names": [
+        "P24"
+      ]
+    },
+    {
+      "step": 25,
+      "names": [
+        "P25"
+      ]
+    },
+    {
+      "step": 26,
+      "names": [
+        "P26"
+      ]
+    },
+    {
+      "step": 27,
+      "names": [
+        "P27"
+      ]
+    },
+    {
+      "step": 28,
+      "names": [
+        "P28"
+      ]
+    },
+    {
+      "step": 29,
+      "names": [
+        "P29"
+      ]
+    },
+    {
+      "step": 30,
+      "names": [
+        "P30"
+      ]
+    },
+    {
+      "step": 31,
+      "names": [
+        "P31"
+      ]
+    },
+    {
+      "step": 32,
+      "names": [
+        "P32"
+      ]
+    },
+    {
+      "step": 33,
+      "names": [
+        "P33"
+      ]
+    },
+    {
+      "step": 34,
+      "names": [
+        "P34"
+      ]
+    },
+    {
+      "step": 35,
+      "names": [
+        "P35"
+      ]
+    },
+    {
+      "step": 36,
+      "names": [
+        "P36"
+      ]
+    },
+    {
+      "step": 37,
+      "names": [
+        "P37"
+      ]
+    },
+    {
+      "step": 38,
+      "names": [
+        "P38"
+      ]
+    },
+    {
+      "step": 39,
+      "names": [
+        "P39"
+      ]
+    },
+    {
+      "step": 40,
+      "names": [
+        "P40"
+      ]
+    },
+    {
+      "step": 41,
+      "names": [
+        "P41"
+      ]
+    },
+    {
+      "step": 42,
+      "names": [
+        "P42"
+      ]
+    },
+    {
+      "step": 43,
+      "names": [
+        "P43"
+      ]
+    },
+    {
+      "step": 44,
+      "names": [
+        "P44"
+      ]
+    },
+    {
+      "step": 45,
+      "names": [
+        "P45"
+      ]
+    },
+    {
+      "step": 46,
+      "names": [
+        "P46"
+      ]
+    },
+    {
+      "step": 47,
+      "names": [
+        "P47"
+      ]
+    },
+    {
+      "step": 48,
+      "names": [
+        "P48"
+      ]
+    },
+    {
+      "step": 49,
+      "names": [
+        "P49"
+      ]
+    },
+    {
+      "step": 50,
+      "names": [
+        "P50"
+      ]
+    },
+    {
+      "step": 51,
+      "names": [
+        "P51"
+      ]
+    },
+    {
+      "step": 52,
+      "names": [
+        "P52"
+      ]
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "pythagorean",
+  "name": "Pythagorean Tuning (Eb-G#)",
+  "type": "explicit",
+  "frequencyMultiplier": 2.0,
+  "divisions": 12,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ],
+      "cents": 0.0
+    },
+    {
+      "step": 1,
+      "names": [
+        "C#"
+      ],
+      "cents": 113.685006058
+    },
+    {
+      "step": 2,
+      "names": [
+        "D"
+      ],
+      "cents": 203.910001731
+    },
+    {
+      "step": 3,
+      "names": [
+        "Eb"
+      ],
+      "cents": 294.134997404
+    },
+    {
+      "step": 4,
+      "names": [
+        "E"
+      ],
+      "cents": 407.820003462
+    },
+    {
+      "step": 5,
+      "names": [
+        "F"
+      ],
+      "cents": 498.044999135
+    },
+    {
+      "step": 6,
+      "names": [
+        "F#"
+      ],
+      "cents": 611.730005192
+    },
+    {
+      "step": 7,
+      "names": [
+        "G"
+      ],
+      "cents": 701.955000865
+    },
+    {
+      "step": 8,
+      "names": [
+        "G#"
+      ],
+      "cents": 815.640006923
+    },
+    {
+      "step": 9,
+      "names": [
+        "A"
+      ],
+      "cents": 905.865002596
+    },
+    {
+      "step": 10,
+      "names": [
+        "Bb"
+      ],
+      "cents": 996.089998269
+    },
+    {
+      "step": 11,
+      "names": [
+        "B"
+      ],
+      "cents": 1109.775004327
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

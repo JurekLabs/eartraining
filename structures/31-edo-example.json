@@ -1,0 +1,432 @@
+{
+  "id": "31-edo-example",
+  "name": "31-EDO Example Structures",
+  "tuning": "31-edo",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "dyad-1",
+          "name": "1 step",
+          "symbol": "1",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "dyad-2",
+          "name": "2 steps",
+          "symbol": "2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "dyad-3",
+          "name": "3 steps",
+          "symbol": "3",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "dyad-4",
+          "name": "4 steps",
+          "symbol": "4",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "dyad-5",
+          "name": "5 steps",
+          "symbol": "5",
+          "intervals": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "dyad-6",
+          "name": "6 steps",
+          "symbol": "6",
+          "intervals": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "dyad-7",
+          "name": "7 steps",
+          "symbol": "7",
+          "intervals": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "dyad-8",
+          "name": "8 steps",
+          "symbol": "8",
+          "intervals": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "dyad-9",
+          "name": "9 steps",
+          "symbol": "9",
+          "intervals": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "dyad-10",
+          "name": "10 steps",
+          "symbol": "10",
+          "intervals": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "dyad-11",
+          "name": "11 steps",
+          "symbol": "11",
+          "intervals": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "dyad-12",
+          "name": "12 steps",
+          "symbol": "12",
+          "intervals": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "dyad-13",
+          "name": "13 steps",
+          "symbol": "13",
+          "intervals": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "dyad-14",
+          "name": "14 steps",
+          "symbol": "14",
+          "intervals": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "dyad-15",
+          "name": "15 steps",
+          "symbol": "15",
+          "intervals": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "dyad-16",
+          "name": "16 steps",
+          "symbol": "16",
+          "intervals": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": "dyad-17",
+          "name": "17 steps",
+          "symbol": "17",
+          "intervals": [
+            0,
+            17
+          ]
+        },
+        {
+          "id": "dyad-18",
+          "name": "18 steps",
+          "symbol": "18",
+          "intervals": [
+            0,
+            18
+          ]
+        },
+        {
+          "id": "dyad-19",
+          "name": "19 steps",
+          "symbol": "19",
+          "intervals": [
+            0,
+            19
+          ]
+        },
+        {
+          "id": "dyad-20",
+          "name": "20 steps",
+          "symbol": "20",
+          "intervals": [
+            0,
+            20
+          ]
+        },
+        {
+          "id": "dyad-21",
+          "name": "21 steps",
+          "symbol": "21",
+          "intervals": [
+            0,
+            21
+          ]
+        },
+        {
+          "id": "dyad-22",
+          "name": "22 steps",
+          "symbol": "22",
+          "intervals": [
+            0,
+            22
+          ]
+        },
+        {
+          "id": "dyad-23",
+          "name": "23 steps",
+          "symbol": "23",
+          "intervals": [
+            0,
+            23
+          ]
+        },
+        {
+          "id": "dyad-24",
+          "name": "24 steps",
+          "symbol": "24",
+          "intervals": [
+            0,
+            24
+          ]
+        },
+        {
+          "id": "dyad-25",
+          "name": "25 steps",
+          "symbol": "25",
+          "intervals": [
+            0,
+            25
+          ]
+        },
+        {
+          "id": "dyad-26",
+          "name": "26 steps",
+          "symbol": "26",
+          "intervals": [
+            0,
+            26
+          ]
+        },
+        {
+          "id": "dyad-27",
+          "name": "27 steps",
+          "symbol": "27",
+          "intervals": [
+            0,
+            27
+          ]
+        },
+        {
+          "id": "dyad-28",
+          "name": "28 steps",
+          "symbol": "28",
+          "intervals": [
+            0,
+            28
+          ]
+        },
+        {
+          "id": "dyad-29",
+          "name": "29 steps",
+          "symbol": "29",
+          "intervals": [
+            0,
+            29
+          ]
+        },
+        {
+          "id": "dyad-30",
+          "name": "30 steps",
+          "symbol": "30",
+          "intervals": [
+            0,
+            30
+          ]
+        },
+        {
+          "id": "dyad-31",
+          "name": "Octave",
+          "symbol": "31",
+          "intervals": [
+            0,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "steps-0-10-18",
+          "name": "Steps 0-10-18",
+          "symbol": "0-10-18",
+          "intervals": [
+            0,
+            10,
+            18
+          ]
+        },
+        {
+          "id": "steps-0-8-18",
+          "name": "Steps 0-8-18",
+          "symbol": "0-8-18",
+          "intervals": [
+            0,
+            8,
+            18
+          ]
+        },
+        {
+          "id": "steps-0-8-16",
+          "name": "Steps 0-8-16",
+          "symbol": "0-8-16",
+          "intervals": [
+            0,
+            8,
+            16
+          ]
+        },
+        {
+          "id": "steps-0-10-20",
+          "name": "Steps 0-10-20",
+          "symbol": "0-10-20",
+          "intervals": [
+            0,
+            10,
+            20
+          ]
+        },
+        {
+          "id": "steps-0-9-18",
+          "name": "Steps 0-9-18",
+          "symbol": "0-9-18",
+          "intervals": [
+            0,
+            9,
+            18
+          ]
+        },
+        {
+          "id": "steps-0-5-18",
+          "name": "Steps 0-5-18",
+          "symbol": "0-5-18",
+          "intervals": [
+            0,
+            5,
+            18
+          ]
+        },
+        {
+          "id": "steps-0-13-18",
+          "name": "Steps 0-13-18",
+          "symbol": "0-13-18",
+          "intervals": [
+            0,
+            13,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tetrads",
+      "name": "Tetrads",
+      "structures": [
+        {
+          "id": "steps-0-10-18-28",
+          "name": "Steps 0-10-18-28",
+          "symbol": "0-10-18-28",
+          "intervals": [
+            0,
+            10,
+            18,
+            28
+          ]
+        },
+        {
+          "id": "steps-0-10-18-26",
+          "name": "Steps 0-10-18-26",
+          "symbol": "0-10-18-26",
+          "intervals": [
+            0,
+            10,
+            18,
+            26
+          ]
+        },
+        {
+          "id": "steps-0-10-18-25",
+          "name": "Steps 0-10-18-25",
+          "symbol": "0-10-18-25",
+          "intervals": [
+            0,
+            10,
+            18,
+            25
+          ]
+        },
+        {
+          "id": "steps-0-8-18-26",
+          "name": "Steps 0-8-18-26",
+          "symbol": "0-8-18-26",
+          "intervals": [
+            0,
+            8,
+            18,
+            26
+          ]
+        }
+      ]
+    }
+  ]
+}

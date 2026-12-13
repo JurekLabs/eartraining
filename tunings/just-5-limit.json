@@ -1,0 +1,105 @@
+{
+  "id": "just-5-limit",
+  "name": "5-Limit Just Intonation (C-based)",
+  "type": "explicit",
+  "frequencyMultiplier": 2.0,
+  "divisions": 12,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "C"
+      ],
+      "cents": 0.0
+    },
+    {
+      "step": 1,
+      "names": [
+        "Db"
+      ],
+      "cents": 111.73128527
+    },
+    {
+      "step": 2,
+      "names": [
+        "D"
+      ],
+      "cents": 203.910001731
+    },
+    {
+      "step": 3,
+      "names": [
+        "Eb"
+      ],
+      "cents": 315.641287001
+    },
+    {
+      "step": 4,
+      "names": [
+        "E"
+      ],
+      "cents": 386.313713865
+    },
+    {
+      "step": 5,
+      "names": [
+        "F"
+      ],
+      "cents": 498.044999135
+    },
+    {
+      "step": 6,
+      "names": [
+        "F#"
+      ],
+      "cents": 590.223715596
+    },
+    {
+      "step": 7,
+      "names": [
+        "G"
+      ],
+      "cents": 701.955000865
+    },
+    {
+      "step": 8,
+      "names": [
+        "Ab"
+      ],
+      "cents": 813.686286135
+    },
+    {
+      "step": 9,
+      "names": [
+        "A"
+      ],
+      "cents": 884.358712999
+    },
+    {
+      "step": 10,
+      "names": [
+        "Bb"
+      ],
+      "cents": 1017.596287866
+    },
+    {
+      "step": 11,
+      "names": [
+        "B"
+      ],
+      "cents": 1088.26871473
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 261.6255653005986
+  },
+  "registers": {
+    "name": "Octave",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

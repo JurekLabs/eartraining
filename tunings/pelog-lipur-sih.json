@@ -1,0 +1,70 @@
+{
+  "id": "pelog-lipur-sih",
+  "name": "Pelog - Lipur Sih Model",
+  "type": "explicit",
+  "frequencyMultiplier": 2.055040272607073,
+  "divisions": 7,
+  "pitches": [
+    {
+      "step": 0,
+      "names": [
+        "P1"
+      ],
+      "cents": 0
+    },
+    {
+      "step": 1,
+      "names": [
+        "P2"
+      ],
+      "cents": 110
+    },
+    {
+      "step": 2,
+      "names": [
+        "P3"
+      ],
+      "cents": 263
+    },
+    {
+      "step": 3,
+      "names": [
+        "P4"
+      ],
+      "cents": 516
+    },
+    {
+      "step": 4,
+      "names": [
+        "P5"
+      ],
+      "cents": 662
+    },
+    {
+      "step": 5,
+      "names": [
+        "P6"
+      ],
+      "cents": 775
+    },
+    {
+      "step": 6,
+      "names": [
+        "P7"
+      ],
+      "cents": 954
+    }
+  ],
+  "reference": {
+    "step": 0,
+    "octave": 4,
+    "frequency": 296.39138691045184
+  },
+  "registers": {
+    "name": "Register",
+    "min": 0,
+    "max": 8,
+    "defaultMin": 3,
+    "defaultMax": 5
+  }
+}

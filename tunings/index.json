@@ -13,5 +13,75 @@
     "id": "24-edo",
     "name": "24-Tone Equal Temperament",
     "file": "24-edo.json"
+  },
+  {
+    "id": "5-edo",
+    "name": "5-Tone Equal Temperament",
+    "file": "5-edo.json"
+  },
+  {
+    "id": "7-edo",
+    "name": "7-Tone Equal Temperament",
+    "file": "7-edo.json"
+  },
+  {
+    "id": "31-edo",
+    "name": "31-Tone Equal Temperament",
+    "file": "31-edo.json"
+  },
+  {
+    "id": "53-edo",
+    "name": "53-Tone Equal Temperament",
+    "file": "53-edo.json"
+  },
+  {
+    "id": "13-edt",
+    "name": "13-EDT (Bohlen-Pierce)",
+    "file": "13-edt.json"
+  },
+  {
+    "id": "just-pentatonic",
+    "name": "Just Intonation Pentatonic",
+    "file": "just-pentatonic.json"
+  },
+  {
+    "id": "just-diatonic",
+    "name": "Just Intonation Diatonic",
+    "file": "just-diatonic.json"
+  },
+  {
+    "id": "just-5-limit",
+    "name": "5-Limit Just Intonation (C-based)",
+    "file": "just-5-limit.json"
+  },
+  {
+    "id": "pythagorean",
+    "name": "Pythagorean Tuning (Eb-G#)",
+    "file": "pythagorean.json"
+  },
+  {
+    "id": "quarter-comma-meantone",
+    "name": "Quarter-Comma Meantone (Eb-G#)",
+    "file": "quarter-comma-meantone.json"
+  },
+  {
+    "id": "werckmeister-iii",
+    "name": "Werckmeister III",
+    "file": "werckmeister-iii.json"
+  },
+  {
+    "id": "slendro-lipur-sih",
+    "name": "Slendro - Lipur Sih Model",
+    "file": "slendro-lipur-sih.json"
+  },
+  {
+    "id": "pelog-lipur-sih",
+    "name": "Pelog - Lipur Sih Model",
+    "file": "pelog-lipur-sih.json"
+  },
+  {
+    "id": "bohlen-pierce-ji",
+    "name": "Bohlen-Pierce Just Intonation",
+    "file": "bohlen-pierce-ji.json"
   }
 ]

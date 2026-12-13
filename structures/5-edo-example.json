@@ -1,0 +1,125 @@
+{
+  "id": "5-edo-example",
+  "name": "5-EDO Example Structures",
+  "tuning": "5-edo",
+  "categories": [
+    {
+      "id": "monads",
+      "name": "Monads",
+      "structures": [
+        {
+          "id": "single",
+          "name": "Single Note",
+          "symbol": "",
+          "intervals": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyads",
+      "name": "Dyads",
+      "structures": [
+        {
+          "id": "dyad-1",
+          "name": "1 step",
+          "symbol": "1",
+          "intervals": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "dyad-2",
+          "name": "2 steps",
+          "symbol": "2",
+          "intervals": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "dyad-3",
+          "name": "3 steps",
+          "symbol": "3",
+          "intervals": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "dyad-4",
+          "name": "4 steps",
+          "symbol": "4",
+          "intervals": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "dyad-5",
+          "name": "Octave",
+          "symbol": "5",
+          "intervals": [
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "name": "Triads",
+      "structures": [
+        {
+          "id": "steps-0-1-2",
+          "name": "Steps 0-1-2",
+          "symbol": "0-1-2",
+          "intervals": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "steps-0-1-3",
+          "name": "Steps 0-1-3",
+          "symbol": "0-1-3",
+          "intervals": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "id": "steps-0-2-4",
+          "name": "Steps 0-2-4",
+          "symbol": "0-2-4",
+          "intervals": [
+            0,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tetrads",
+      "name": "Tetrads",
+      "structures": [
+        {
+          "id": "steps-0-1-2-3",
+          "name": "Steps 0-1-2-3",
+          "symbol": "0-1-2-3",
+          "intervals": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

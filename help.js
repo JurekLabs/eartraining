@@ -11,21 +11,28 @@
         relationshipStructure: "Compares the assigned harmonic definition within its category. Must Stay the Same can still allow different roots, inversions and voicings.",
         relationshipInversion: "Compares the assigned inversion number. Root Position is inversion zero. Equal inversion numbers need not imply equal bass pitches or harmonic structures.",
         rootDirection: "Unrestricted permits either direction or no movement. Ascending requires the lowest sounding root to rise; Descending requires it to fall, including changes of register.",
-        rootMinMovement: "Smallest permitted absolute distance between consecutive lowest sounding roots, in tuning-system steps. Zero allows no movement unless the direction requires a rise or fall.",
-        rootMaxMovement: "Largest permitted absolute distance between consecutive lowest sounding roots, in tuning-system steps. Leave blank for no limit. Zero fixes the sounding root to the same absolute pitch.",
+//        rootMinMovement: "Smallest permitted absolute distance between consecutive lowest sounding roots, in tuning-system steps. Zero allows no movement unless the direction requires a rise or fall.",
+//        rootMaxMovement: "Largest permitted absolute distance between consecutive lowest sounding roots, in tuning-system steps. Leave blank for no limit. Zero fixes the sounding root to the same absolute pitch.",
+        rootMinMovement: "Smallest permitted absolute distance between consecutive lowest sounding roots, measured in tuning-system steps. Steps may represent unequal acoustic intervals. Zero allows no movement unless the direction requires a rise or fall.",
+        rootMaxMovement: "Largest permitted absolute distance between consecutive lowest sounding roots, measured in tuning-system steps. Steps may represent unequal acoustic intervals. Leave blank for no limit. Zero fixes the sounding root to the same absolute pitch.",
         bassDirection: "Unrestricted permits either direction or no movement. Ascending requires the lowest sounding pitch to rise; Descending requires it to fall. The bass need not be the harmonic root.",
-        bassMinMovement: "Smallest permitted absolute distance between consecutive bass pitches, in tuning-system steps. Zero allows no movement unless the direction requires a rise or fall.",
-        bassMaxMovement: "Largest permitted absolute distance between consecutive bass pitches, in tuning-system steps. Leave blank for no limit. Zero keeps the bass on the same absolute pitch.",
+//        bassMinMovement: "Smallest permitted absolute distance between consecutive bass pitches, in tuning-system steps. Zero allows no movement unless the direction requires a rise or fall.",
+//        bassMaxMovement: "Largest permitted absolute distance between consecutive bass pitches, in tuning-system steps. Leave blank for no limit. Zero keeps the bass on the same absolute pitch.",
+        bassMinMovement: "Smallest permitted absolute distance between consecutive bass pitches, measured in tuning-system steps. Steps may represent unequal acoustic intervals. Zero allows no movement unless the direction requires a rise or fall.",
+        bassMaxMovement: "Largest permitted absolute distance between consecutive bass pitches, measured in tuning-system steps. Steps may represent unequal acoustic intervals. Leave blank for no limit. Zero keeps the bass on the same absolute pitch.",
         tone: "Choose the waveform or synthesized piano-like tone used for playback. Different tones can help practice recognition independently of timbre.",
         toneLength: "Duration of each sounding event or arpeggiated note as a percentage of one beat. Lower values leave more silence before the next beat; 100% lasts a full beat.",
-        tuning: "Defines the pitch positions, pitch names, frequency reference and register system. A tuning-system step is 100 cents in 12-EDO, 1200/19 cents in 19-EDO and 50 cents in 24-EDO.",
-        structureLibrary: "Choose a collection of harmonic definitions and categories written for the selected tuning. Only compatible libraries are offered.",
+//        tuning: "Defines the pitch positions, pitch names, frequency reference and register system. A tuning-system step is 100 cents in 12-EDO, 1200/19 cents in 19-EDO and 50 cents in 24-EDO.",
+//        structureLibrary: "Choose a collection of harmonic definitions and categories written for the selected tuning. Only compatible libraries are offered.",
+        tuning: "Defines the available pitch positions, pitch names, frequency reference and register system. Tunings may divide a repeating period equally or define individual pitch positions. A tuning-system step represents movement between adjacent pitch positions and does not necessarily correspond to a constant frequency interval.",
+        structureLibrary: "Choose a collection of musical structures and categories written for the selected tuning. Structures are defined using pitch-step offsets. In unequal tunings, transposing a structure preserves its pitch-step pattern but may change its acoustic interval relationships. Only compatible libraries are offered.",
         minimumPitch: "Pitch within the selected tuning period at the lower range boundary. Combine it with the minimum register to specify an exact sounding pitch. It need not be an enabled root.",
         minimumRegister: "Register of the lower pitch boundary. Together with the minimum note, it determines the lowest permitted sounding pitch.",
         maximumPitch: "Pitch within the selected tuning period at the upper range boundary. Combine it with the maximum register to specify an exact sounding pitch. It need not be an enabled root.",
         maximumRegister: "Register of the upper pitch boundary. Together with the maximum note, it determines the highest permitted sounding pitch. The upper boundary must not be below the lower one.",
         voicingMode: "Defined Voicing uses the library's intervals and the engine's deterministic inversion voicing.\n\nExpanded Voicing also permits each non-bass pitch to rise by one tuning period, preserving the pitch-class content and bass. It does not add or omit notes or guarantee playable instrumental fingerings.",
-        maxVoicingSpan: "Maximum distance from the bass to the highest sounding pitch, in tuning-system steps. Leave blank for no additional limit. This constrains spacing, not physical finger reach on an instrument."
+//        maxVoicingSpan: "Maximum distance from the bass to the highest sounding pitch, in tuning-system steps. Leave blank for no additional limit. This constrains spacing, not physical finger reach on an instrument."
+        maxVoicingSpan: "Maximum distance from the bass to the highest sounding pitch, measured in tuning-system steps. In unequal tunings, the same step span may correspond to different acoustic intervals. Leave blank for no additional limit. This constrains pitch spacing, not physical finger reach on an instrument."
     };
 
     const tooltip = document.createElement("div");
