@@ -68,7 +68,7 @@ function captureConfiguration() {
         }));
     }
 
-    getPitchRange(currentSystem.tuning);
+    readPitchRange(currentSystem.tuning);
 
     return {
         version: settingsVersion,
@@ -124,7 +124,7 @@ function applySavedConfiguration(saved) {
 //            adjusted = true;
 //        }
         try {
-            getPitchRange(currentSystem.tuning);
+            readPitchRange(currentSystem.tuning);
         } catch (error) {
             restoreFields(settingsRegisterIds, originalRegisters);
             adjusted = true;

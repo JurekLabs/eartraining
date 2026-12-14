@@ -79,11 +79,22 @@ document.getElementById("structureLibrary")
     });
 
 document.getElementById("generateSequence")
-    .addEventListener("click", () => {
+    .addEventListener("click", async () => {
+        if (!currentSystem) return;
+        const generate = document.getElementById("generateSequence");
+        const tuningSelect = document.getElementById("tuning");
+        const librarySelect = document.getElementById("structureLibrary");
+        generate.disabled = tuningSelect.disabled = librarySelect.disabled = true;
+        setSettingsControlsBusy(true);
         const output = document.getElementById("sequenceOutput");
         const events = document.getElementById("events");
         const testPlay = document.getElementById("playSequence");
         const answerGrid = document.getElementById("answerGrid");
+        testPlay.disabled = true;
+        document.getElementById("checkAll").disabled = true;
+        generatedSequence = [];
+        answerGrid.replaceChildren();
+        output.textContent = "";
 
         try {
             if (!events.checkValidity()) {
@@ -117,22 +128,27 @@ document.getElementById("generateSequence")
             const voicing = {
                 mode: document.getElementById("voicingMode").value,
                 maxSpan: maxVoicingSpan.value === ""
-                    ? Infinity
+                    ? null
                     : maxVoicingSpan.valueAsNumber
             };
 
-            generatedSequence = generateSequence(
-                events.valueAsNumber,
+            const exercise = await service.generateExercise({
+                tuningId: currentSystem.tuning.id,
+                libraryId: currentSystem.libraryId,
+                selection: readMusicalSelection(currentSystem),
+                events: events.valueAsNumber,
                 distribution,
                 relationships,
                 movement,
                 voicing
-            );
+            });
 
+            generatedSequence = exercise.sequence;
             renderAnswerGrid(
                 generatedSequence,
-                getAnswerOptions(),
-                playAnswerEvent
+                exercise.answerOptions,
+                playAnswerEvent,
+                (index, answer) => service.checkAnswer(exercise.id, index, answer)
             );
 
             output.textContent = "";
@@ -146,6 +162,11 @@ document.getElementById("generateSequence")
             output.textContent = error.message;
             testPlay.disabled = true;
             document.getElementById("checkAll").disabled = true;
+        } finally {
+            generate.disabled = currentSystem === null;
+            tuningSelect.disabled = !tuningSelect.options.length;
+            librarySelect.disabled = !librarySelect.options.length;
+            setSettingsControlsBusy(false);
         }
     });
 
@@ -165,10 +186,7 @@ document.getElementById("playSequence")
         }
 
         const frequencySequence = generatedSequence.map(
-            structure => getStructureFrequencies(
-                structure,
-                currentSystem.tuning
-            )
+            event => event.frequencies
         );
 
         const toneLength = document.getElementById("toneLength");

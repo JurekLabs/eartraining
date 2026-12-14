@@ -182,12 +182,12 @@ function renderStructures(categories) {
 //        );
 
 //        fieldset.appendChild(
-//            renderCategoryInversions(category, currentSystem.tuning)
+//            renderCategoryInversions(category)
 //        );
 //
 //        container.appendChild(fieldset);
         fieldset.appendChild(
-            renderCategoryInversions(category, currentSystem.tuning)
+            renderCategoryInversions(category)
         );
 
         attachSummaryToggle(
@@ -220,7 +220,7 @@ function renderStructures(categories) {
     );
 }
 
-function renderCategoryInversions(category, tuning) {
+function renderCategoryInversions(category) {
     const fieldset = document.createElement("details");
 //    fieldset.open = true;
 
@@ -229,12 +229,7 @@ function renderCategoryInversions(category, tuning) {
     legend.textContent = "Inversions";
     fieldset.appendChild(legend);
 
-    const maxPositions = Math.max(
-        0,
-        ...category.structures.map(structure =>
-            getInversionBassIntervals(structure, tuning).length
-        )
-    );
+    const maxPositions = category.maxInversions;
 
     const inversionGrid = document.createElement("div");
     inversionGrid.className = "checkbox-grid inversion-options";
@@ -383,7 +378,7 @@ function populateSelect(select, options, placeholder) {
     }
 }
 
-function renderAnswerGrid(sequence, options, onPlay) {
+function renderAnswerGrid(sequence, options, onPlay, onCheck) {
     const container = document.getElementById("answerGrid");
 
     container.replaceChildren();
@@ -543,29 +538,14 @@ function renderAnswerGrid(sequence, options, onPlay) {
         updateStructures();
 
         if (isReference) {
-            const correctCategory = options.categories.find(item =>
-                item.structures.some(
-                    structure => structure.id === event.structure.id
-                )
-            );
-
-            root.value = String(event.rootStep);
-
-            register.value = String(
-                getSoundedRootRegister(
-                    event.absoluteSteps,
-                    event.rootStep,
-                    currentSystem.tuning
-                )
-            );
-
-            category.value = correctCategory.id;
+            const answer = event.referenceAnswer;
+            root.value = String(answer.rootStep);
+            register.value = String(answer.register);
+            category.value = answer.category;
             updateStructures();
-
-            structure.value = event.structure.id;
+            structure.value = answer.structure;
             updateInversions();
-
-            inversion.value = String(event.inversion);
+            inversion.value = String(answer.inversion);
 
             // Lock the known reference answers.
             root.disabled = true;
@@ -584,7 +564,8 @@ function renderAnswerGrid(sequence, options, onPlay) {
             feedback.className = "answer-feedback";
             feedback.setAttribute("role", "status");
 
-            check.addEventListener("click", () => {
+            let answerRevision = 0;
+            check.addEventListener("click", async () => {
                 if (root.value === "" ||
                     register.value === "" ||
                     category.value === "" ||
@@ -604,18 +585,27 @@ function renderAnswerGrid(sequence, options, onPlay) {
                     inversion: Number(inversion.value)
                 };
 
-                const correct = checkEventAnswer(event, answer);
+                const revision = answerRevision;
+                check.disabled = true;
+                try {
+                    const correct = await onCheck(index, answer);
+                    if (!fieldset.isConnected || revision !== answerRevision) return;
 
-                fieldset.classList.remove("incomplete");
-                fieldset.classList.toggle("correct", correct);
-                fieldset.classList.toggle("incorrect", !correct);
-
-                feedback.textContent = correct
-                    ? "Correct"
-                    : "Incorrect";
+                    fieldset.classList.remove("incomplete");
+                    fieldset.classList.toggle("correct", correct);
+                    fieldset.classList.toggle("incorrect", !correct);
+                    feedback.textContent = correct ? "Correct" : "Incorrect";
+                } catch (error) {
+                    if (!fieldset.isConnected || revision !== answerRevision) return;
+                    fieldset.classList.remove("correct", "incorrect", "incomplete");
+                    feedback.textContent = error.message || "Unable to check answer.";
+                } finally {
+                    check.disabled = false;
+                }
             });
 
             fieldset.addEventListener("change", () => {
+                answerRevision++;
                 fieldset.classList.remove("correct", "incorrect", "incomplete");
                 feedback.textContent = "";
             });
