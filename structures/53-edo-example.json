@@ -6,11 +6,13 @@
     {
       "id": "monads",
       "name": "Monads",
+      "stage": 1,
       "structures": [
         {
           "id": "single",
           "name": "Single Note",
           "symbol": "",
+          "stage": 1,
           "intervals": [
             0
           ]
@@ -20,11 +22,13 @@
     {
       "id": "dyads",
       "name": "Dyads",
+      "stage": 2,
       "structures": [
         {
           "id": "dyad-1",
           "name": "1 step",
           "symbol": "1",
+          "stage": 24,
           "intervals": [
             0,
             1
@@ -34,6 +38,7 @@
           "id": "dyad-2",
           "name": "2 steps",
           "symbol": "2",
+          "stage": 26,
           "intervals": [
             0,
             2
@@ -43,6 +48,7 @@
           "id": "dyad-3",
           "name": "3 steps",
           "symbol": "3",
+          "stage": 28,
           "intervals": [
             0,
             3
@@ -52,6 +58,7 @@
           "id": "dyad-4",
           "name": "4 steps",
           "symbol": "4",
+          "stage": 12,
           "intervals": [
             0,
             4
@@ -61,6 +68,7 @@
           "id": "dyad-5",
           "name": "5 steps",
           "symbol": "5",
+          "stage": 30,
           "intervals": [
             0,
             5
@@ -70,6 +78,7 @@
           "id": "dyad-6",
           "name": "6 steps",
           "symbol": "6",
+          "stage": 32,
           "intervals": [
             0,
             6
@@ -79,6 +88,7 @@
           "id": "dyad-7",
           "name": "7 steps",
           "symbol": "7",
+          "stage": 14,
           "intervals": [
             0,
             7
@@ -88,6 +98,7 @@
           "id": "dyad-8",
           "name": "8 steps",
           "symbol": "8",
+          "stage": 34,
           "intervals": [
             0,
             8
@@ -97,6 +108,7 @@
           "id": "dyad-9",
           "name": "9 steps",
           "symbol": "9",
+          "stage": 6,
           "intervals": [
             0,
             9
@@ -106,6 +118,7 @@
           "id": "dyad-10",
           "name": "10 steps",
           "symbol": "10",
+          "stage": 36,
           "intervals": [
             0,
             10
@@ -115,6 +128,7 @@
           "id": "dyad-11",
           "name": "11 steps",
           "symbol": "11",
+          "stage": 16,
           "intervals": [
             0,
             11
@@ -124,6 +138,7 @@
           "id": "dyad-12",
           "name": "12 steps",
           "symbol": "12",
+          "stage": 38,
           "intervals": [
             0,
             12
@@ -133,6 +148,7 @@
           "id": "dyad-13",
           "name": "13 steps",
           "symbol": "13",
+          "stage": 8,
           "intervals": [
             0,
             13
@@ -142,6 +158,7 @@
           "id": "dyad-14",
           "name": "14 steps",
           "symbol": "14",
+          "stage": 40,
           "intervals": [
             0,
             14
@@ -151,6 +168,7 @@
           "id": "dyad-15",
           "name": "15 steps",
           "symbol": "15",
+          "stage": 18,
           "intervals": [
             0,
             15
@@ -160,6 +178,7 @@
           "id": "dyad-16",
           "name": "16 steps",
           "symbol": "16",
+          "stage": 42,
           "intervals": [
             0,
             16
@@ -169,6 +188,7 @@
           "id": "dyad-17",
           "name": "17 steps",
           "symbol": "17",
+          "stage": 2,
           "intervals": [
             0,
             17
@@ -178,6 +198,7 @@
           "id": "dyad-18",
           "name": "18 steps",
           "symbol": "18",
+          "stage": 44,
           "intervals": [
             0,
             18
@@ -187,6 +208,7 @@
           "id": "dyad-19",
           "name": "19 steps",
           "symbol": "19",
+          "stage": 20,
           "intervals": [
             0,
             19
@@ -196,6 +218,7 @@
           "id": "dyad-20",
           "name": "20 steps",
           "symbol": "20",
+          "stage": 46,
           "intervals": [
             0,
             20
@@ -205,6 +228,7 @@
           "id": "dyad-21",
           "name": "21 steps",
           "symbol": "21",
+          "stage": 48,
           "intervals": [
             0,
             21
@@ -214,6 +238,7 @@
           "id": "dyad-22",
           "name": "22 steps",
           "symbol": "22",
+          "stage": 4,
           "intervals": [
             0,
             22
@@ -223,6 +248,7 @@
           "id": "dyad-23",
           "name": "23 steps",
           "symbol": "23",
+          "stage": 50,
           "intervals": [
             0,
             23
@@ -232,6 +258,7 @@
           "id": "dyad-24",
           "name": "24 steps",
           "symbol": "24",
+          "stage": 22,
           "intervals": [
             0,
             24
@@ -241,6 +268,7 @@
           "id": "dyad-25",
           "name": "25 steps",
           "symbol": "25",
+          "stage": 52,
           "intervals": [
             0,
             25
@@ -250,6 +278,7 @@
           "id": "dyad-26",
           "name": "26 steps",
           "symbol": "26",
+          "stage": 10,
           "intervals": [
             0,
             26
@@ -259,6 +288,7 @@
           "id": "dyad-27",
           "name": "27 steps",
           "symbol": "27",
+          "stage": 11,
           "intervals": [
             0,
             27
@@ -268,6 +298,7 @@
           "id": "dyad-28",
           "name": "28 steps",
           "symbol": "28",
+          "stage": 53,
           "intervals": [
             0,
             28
@@ -277,6 +308,7 @@
           "id": "dyad-29",
           "name": "29 steps",
           "symbol": "29",
+          "stage": 23,
           "intervals": [
             0,
             29
@@ -286,6 +318,7 @@
           "id": "dyad-30",
           "name": "30 steps",
           "symbol": "30",
+          "stage": 51,
           "intervals": [
             0,
             30
@@ -295,6 +328,7 @@
           "id": "dyad-31",
           "name": "31 steps",
           "symbol": "31",
+          "stage": 5,
           "intervals": [
             0,
             31
@@ -304,6 +338,7 @@
           "id": "dyad-32",
           "name": "32 steps",
           "symbol": "32",
+          "stage": 49,
           "intervals": [
             0,
             32
@@ -313,6 +348,7 @@
           "id": "dyad-33",
           "name": "33 steps",
           "symbol": "33",
+          "stage": 47,
           "intervals": [
             0,
             33
@@ -322,6 +358,7 @@
           "id": "dyad-34",
           "name": "34 steps",
           "symbol": "34",
+          "stage": 21,
           "intervals": [
             0,
             34
@@ -331,6 +368,7 @@
           "id": "dyad-35",
           "name": "35 steps",
           "symbol": "35",
+          "stage": 45,
           "intervals": [
             0,
             35
@@ -340,6 +378,7 @@
           "id": "dyad-36",
           "name": "36 steps",
           "symbol": "36",
+          "stage": 3,
           "intervals": [
             0,
             36
@@ -349,6 +388,7 @@
           "id": "dyad-37",
           "name": "37 steps",
           "symbol": "37",
+          "stage": 43,
           "intervals": [
             0,
             37
@@ -358,6 +398,7 @@
           "id": "dyad-38",
           "name": "38 steps",
           "symbol": "38",
+          "stage": 19,
           "intervals": [
             0,
             38
@@ -367,6 +408,7 @@
           "id": "dyad-39",
           "name": "39 steps",
           "symbol": "39",
+          "stage": 41,
           "intervals": [
             0,
             39
@@ -376,6 +418,7 @@
           "id": "dyad-40",
           "name": "40 steps",
           "symbol": "40",
+          "stage": 9,
           "intervals": [
             0,
             40
@@ -385,6 +428,7 @@
           "id": "dyad-41",
           "name": "41 steps",
           "symbol": "41",
+          "stage": 39,
           "intervals": [
             0,
             41
@@ -394,6 +438,7 @@
           "id": "dyad-42",
           "name": "42 steps",
           "symbol": "42",
+          "stage": 17,
           "intervals": [
             0,
             42
@@ -403,6 +448,7 @@
           "id": "dyad-43",
           "name": "43 steps",
           "symbol": "43",
+          "stage": 37,
           "intervals": [
             0,
             43
@@ -412,6 +458,7 @@
           "id": "dyad-44",
           "name": "44 steps",
           "symbol": "44",
+          "stage": 7,
           "intervals": [
             0,
             44
@@ -421,6 +468,7 @@
           "id": "dyad-45",
           "name": "45 steps",
           "symbol": "45",
+          "stage": 35,
           "intervals": [
             0,
             45
@@ -430,6 +478,7 @@
           "id": "dyad-46",
           "name": "46 steps",
           "symbol": "46",
+          "stage": 15,
           "intervals": [
             0,
             46
@@ -439,6 +488,7 @@
           "id": "dyad-47",
           "name": "47 steps",
           "symbol": "47",
+          "stage": 33,
           "intervals": [
             0,
             47
@@ -448,6 +498,7 @@
           "id": "dyad-48",
           "name": "48 steps",
           "symbol": "48",
+          "stage": 31,
           "intervals": [
             0,
             48
@@ -457,6 +508,7 @@
           "id": "dyad-49",
           "name": "49 steps",
           "symbol": "49",
+          "stage": 13,
           "intervals": [
             0,
             49
@@ -466,6 +518,7 @@
           "id": "dyad-50",
           "name": "50 steps",
           "symbol": "50",
+          "stage": 29,
           "intervals": [
             0,
             50
@@ -475,6 +528,7 @@
           "id": "dyad-51",
           "name": "51 steps",
           "symbol": "51",
+          "stage": 27,
           "intervals": [
             0,
             51
@@ -484,6 +538,7 @@
           "id": "dyad-52",
           "name": "52 steps",
           "symbol": "52",
+          "stage": 25,
           "intervals": [
             0,
             52
@@ -493,6 +548,7 @@
           "id": "dyad-53",
           "name": "Octave",
           "symbol": "53",
+          "stage": 1,
           "intervals": [
             0,
             53
@@ -503,11 +559,13 @@
     {
       "id": "triads",
       "name": "Triads",
+      "stage": 3,
       "structures": [
         {
           "id": "steps-0-17-31",
           "name": "Steps 0-17-31",
           "symbol": "0-17-31",
+          "stage": 1,
           "intervals": [
             0,
             17,
@@ -518,6 +576,7 @@
           "id": "steps-0-14-31",
           "name": "Steps 0-14-31",
           "symbol": "0-14-31",
+          "stage": 2,
           "intervals": [
             0,
             14,
@@ -528,6 +587,7 @@
           "id": "steps-0-14-28",
           "name": "Steps 0-14-28",
           "symbol": "0-14-28",
+          "stage": 3,
           "intervals": [
             0,
             14,
@@ -538,6 +598,7 @@
           "id": "steps-0-17-34",
           "name": "Steps 0-17-34",
           "symbol": "0-17-34",
+          "stage": 4,
           "intervals": [
             0,
             17,
@@ -548,6 +609,7 @@
           "id": "steps-0-15-31",
           "name": "Steps 0-15-31",
           "symbol": "0-15-31",
+          "stage": 7,
           "intervals": [
             0,
             15,
@@ -558,6 +620,7 @@
           "id": "steps-0-9-31",
           "name": "Steps 0-9-31",
           "symbol": "0-9-31",
+          "stage": 5,
           "intervals": [
             0,
             9,
@@ -568,6 +631,7 @@
           "id": "steps-0-22-31",
           "name": "Steps 0-22-31",
           "symbol": "0-22-31",
+          "stage": 6,
           "intervals": [
             0,
             22,
@@ -579,11 +643,13 @@
     {
       "id": "tetrads",
       "name": "Tetrads",
+      "stage": 4,
       "structures": [
         {
           "id": "steps-0-17-31-48",
           "name": "Steps 0-17-31-48",
           "symbol": "0-17-31-48",
+          "stage": 1,
           "intervals": [
             0,
             17,
@@ -595,6 +661,7 @@
           "id": "steps-0-17-31-44",
           "name": "Steps 0-17-31-44",
           "symbol": "0-17-31-44",
+          "stage": 2,
           "intervals": [
             0,
             17,
@@ -606,6 +673,7 @@
           "id": "steps-0-17-31-43",
           "name": "Steps 0-17-31-43",
           "symbol": "0-17-31-43",
+          "stage": 4,
           "intervals": [
             0,
             17,
@@ -617,6 +685,7 @@
           "id": "steps-0-14-31-44",
           "name": "Steps 0-14-31-44",
           "symbol": "0-14-31-44",
+          "stage": 3,
           "intervals": [
             0,
             14,

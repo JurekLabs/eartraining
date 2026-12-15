@@ -6,11 +6,13 @@
     {
       "id": "monads",
       "name": "Monads",
+      "stage": 1,
       "structures": [
         {
           "id": "single",
           "name": "Single Note",
           "symbol": "",
+          "stage": 1,
           "intervals": [
             0
           ]
@@ -20,11 +22,13 @@
     {
       "id": "dyads",
       "name": "Dyads",
+      "stage": 2,
       "structures": [
         {
           "id": "m2",
           "name": "Minor Second",
           "symbol": "m2",
+          "stage": 9,
           "intervals": [
             0,
             1
@@ -34,6 +38,7 @@
           "id": "M2",
           "name": "Major Second",
           "symbol": "M2",
+          "stage": 8,
           "intervals": [
             0,
             2
@@ -43,6 +48,7 @@
           "id": "m3",
           "name": "Minor Third",
           "symbol": "m3",
+          "stage": 5,
           "intervals": [
             0,
             3
@@ -52,6 +58,7 @@
           "id": "M3",
           "name": "Major Third",
           "symbol": "M3",
+          "stage": 4,
           "intervals": [
             0,
             4
@@ -61,6 +68,7 @@
           "id": "P4",
           "name": "Perfect Fourth",
           "symbol": "P4",
+          "stage": 2,
           "intervals": [
             0,
             5
@@ -70,6 +78,7 @@
           "id": "d5",
           "name": "Tritone (Augmented Fourth / Diminished Fifth)",
           "symbol": "A4/d5",
+          "stage": 12,
           "intervals": [
             0,
             6
@@ -79,6 +88,7 @@
           "id": "P5",
           "name": "Perfect Fifth",
           "symbol": "P5",
+          "stage": 1,
           "intervals": [
             0,
             7
@@ -88,6 +98,7 @@
           "id": "m6",
           "name": "Minor Sixth",
           "symbol": "m6",
+          "stage": 7,
           "intervals": [
             0,
             8
@@ -97,6 +108,7 @@
           "id": "M6",
           "name": "Major Sixth",
           "symbol": "M6",
+          "stage": 6,
           "intervals": [
             0,
             9
@@ -106,6 +118,7 @@
           "id": "m7",
           "name": "Minor Seventh",
           "symbol": "m7",
+          "stage": 11,
           "intervals": [
             0,
             10
@@ -115,6 +128,7 @@
           "id": "M7",
           "name": "Major Seventh",
           "symbol": "M7",
+          "stage": 10,
           "intervals": [
             0,
             11
@@ -124,6 +138,7 @@
           "id": "P8",
           "name": "Perfect Octave",
           "symbol": "P8",
+          "stage": 3,
           "intervals": [
             0,
             12
@@ -134,11 +149,13 @@
     {
       "id": "triads",
       "name": "Triads",
+      "stage": 3,
       "structures": [
         {
           "id": "maj",
           "name": "Major",
           "symbol": "",
+          "stage": 1,
           "intervals": [
             0,
             4,
@@ -149,6 +166,7 @@
           "id": "min",
           "name": "Minor",
           "symbol": "m",
+          "stage": 2,
           "intervals": [
             0,
             3,
@@ -159,6 +177,7 @@
           "id": "dim",
           "name": "Diminished",
           "symbol": "dim",
+          "stage": 3,
           "intervals": [
             0,
             3,
@@ -169,6 +188,7 @@
           "id": "aug",
           "name": "Augmented",
           "symbol": "aug",
+          "stage": 4,
           "intervals": [
             0,
             4,
@@ -180,11 +200,13 @@
     {
       "id": "sixths",
       "name": "Sixth and Six-Nine Chords",
+      "stage": 4,
       "structures": [
         {
           "id": "maj6",
           "name": "Major Sixth Chord",
           "symbol": "6",
+          "stage": 1,
           "intervals": [
             0,
             4,
@@ -196,6 +218,7 @@
           "id": "min6",
           "name": "Minor Sixth Chord",
           "symbol": "m6",
+          "stage": 2,
           "intervals": [
             0,
             3,
@@ -207,6 +230,7 @@
           "id": "maj69",
           "name": "Major Six-Nine",
           "symbol": "6/9",
+          "stage": 3,
           "intervals": [
             0,
             4,
@@ -219,6 +243,7 @@
           "id": "min69",
           "name": "Minor Six-Nine",
           "symbol": "m6/9",
+          "stage": 4,
           "intervals": [
             0,
             3,
@@ -232,11 +257,13 @@
     {
       "id": "sevenths",
       "name": "Seventh Chords",
+      "stage": 5,
       "structures": [
         {
           "id": "maj7",
           "name": "Major Seventh",
           "symbol": "maj7",
+          "stage": 2,
           "intervals": [
             0,
             4,
@@ -248,6 +275,7 @@
           "id": "dom7",
           "name": "Dominant Seventh",
           "symbol": "7",
+          "stage": 1,
           "intervals": [
             0,
             4,
@@ -259,6 +287,7 @@
           "id": "min7",
           "name": "Minor Seventh",
           "symbol": "m7",
+          "stage": 3,
           "intervals": [
             0,
             3,
@@ -270,6 +299,7 @@
           "id": "hdim7",
           "name": "Half-Diminished Seventh",
           "symbol": "m7(b5)",
+          "stage": 4,
           "intervals": [
             0,
             3,
@@ -281,6 +311,7 @@
           "id": "dim7",
           "name": "Diminished Seventh",
           "symbol": "dim7",
+          "stage": 5,
           "intervals": [
             0,
             3,
@@ -292,6 +323,7 @@
           "id": "minMaj7",
           "name": "Minor-Major Seventh",
           "symbol": "m(maj7)",
+          "stage": 6,
           "intervals": [
             0,
             3,
@@ -303,6 +335,7 @@
           "id": "augMaj7",
           "name": "Augmented-Major Seventh",
           "symbol": "aug(maj7)",
+          "stage": 7,
           "intervals": [
             0,
             4,
@@ -314,6 +347,7 @@
           "id": "aug7",
           "name": "Dominant Seventh Sharp Fifth",
           "symbol": "7(#5)",
+          "stage": 8,
           "intervals": [
             0,
             4,
@@ -325,6 +359,7 @@
           "id": "dom7b5",
           "name": "Dominant Seventh Flat Fifth",
           "symbol": "7(b5)",
+          "stage": 9,
           "intervals": [
             0,
             4,
@@ -336,6 +371,7 @@
           "id": "maj7b5",
           "name": "Major Seventh Flat Fifth",
           "symbol": "maj7(b5)",
+          "stage": 10,
           "intervals": [
             0,
             4,
@@ -348,11 +384,13 @@
     {
       "id": "ninths",
       "name": "Ninth Chords",
+      "stage": 6,
       "structures": [
         {
           "id": "dom9",
           "name": "Dominant Ninth",
           "symbol": "9",
+          "stage": 1,
           "intervals": [
             0,
             4,
@@ -365,6 +403,7 @@
           "id": "dom9b9",
           "name": "Dominant Seventh Flat Ninth",
           "symbol": "7(b9)",
+          "stage": 4,
           "intervals": [
             0,
             4,
@@ -377,6 +416,7 @@
           "id": "maj9",
           "name": "Major Ninth",
           "symbol": "maj9",
+          "stage": 2,
           "intervals": [
             0,
             4,
@@ -389,6 +429,7 @@
           "id": "min9",
           "name": "Minor Ninth",
           "symbol": "m9",
+          "stage": 3,
           "intervals": [
             0,
             3,
@@ -401,6 +442,7 @@
           "id": "minMaj9",
           "name": "Minor-Major Ninth",
           "symbol": "m(maj9)",
+          "stage": 6,
           "intervals": [
             0,
             3,
@@ -413,6 +455,7 @@
           "id": "hdim9",
           "name": "Half-Diminished Ninth",
           "symbol": "m9(b5)",
+          "stage": 7,
           "intervals": [
             0,
             3,
@@ -425,6 +468,7 @@
           "id": "dom7s9",
           "name": "Dominant Seventh Sharp Ninth",
           "symbol": "7(#9)",
+          "stage": 5,
           "intervals": [
             0,
             4,
@@ -437,6 +481,7 @@
           "id": "dom9b5",
           "name": "Dominant Ninth Flat Fifth",
           "symbol": "9(b5)",
+          "stage": 8,
           "intervals": [
             0,
             4,
@@ -449,6 +494,7 @@
           "id": "dom9s5",
           "name": "Dominant Ninth Sharp Fifth",
           "symbol": "9(#5)",
+          "stage": 9,
           "intervals": [
             0,
             4,
@@ -461,6 +507,7 @@
           "id": "dom7b5b9",
           "name": "Dominant Seventh Flat Fifth Flat Ninth",
           "symbol": "7(b5,b9)",
+          "stage": 12,
           "intervals": [
             0,
             4,
@@ -473,6 +520,7 @@
           "id": "dom7b5s9",
           "name": "Dominant Seventh Flat Fifth Sharp Ninth",
           "symbol": "7(b5,#9)",
+          "stage": 13,
           "intervals": [
             0,
             4,
@@ -485,6 +533,7 @@
           "id": "dom7s5b9",
           "name": "Dominant Seventh Sharp Fifth Flat Ninth",
           "symbol": "7(#5,b9)",
+          "stage": 14,
           "intervals": [
             0,
             4,
@@ -497,6 +546,7 @@
           "id": "dom7s5s9",
           "name": "Dominant Seventh Sharp Fifth Sharp Ninth",
           "symbol": "7(#5,#9)",
+          "stage": 15,
           "intervals": [
             0,
             4,
@@ -509,6 +559,7 @@
           "id": "augMaj9",
           "name": "Augmented-Major Ninth",
           "symbol": "maj9(#5)",
+          "stage": 10,
           "intervals": [
             0,
             4,
@@ -521,6 +572,7 @@
           "id": "maj9b5",
           "name": "Major Ninth Flat Fifth",
           "symbol": "maj9(b5)",
+          "stage": 11,
           "intervals": [
             0,
             4,
@@ -534,11 +586,13 @@
     {
       "id": "elevenths",
       "name": "Eleventh Chords",
+      "stage": 7,
       "structures": [
         {
           "id": "dom11",
           "name": "Dominant Eleventh (Full Stack)",
           "symbol": "11",
+          "stage": 2,
           "intervals": [
             0,
             4,
@@ -552,6 +606,7 @@
           "id": "min11",
           "name": "Minor Eleventh (Full Stack)",
           "symbol": "m11",
+          "stage": 1,
           "intervals": [
             0,
             3,
@@ -565,6 +620,7 @@
           "id": "maj11",
           "name": "Major Eleventh (Full Stack)",
           "symbol": "maj11",
+          "stage": 3,
           "intervals": [
             0,
             4,
@@ -578,6 +634,7 @@
           "id": "minMaj11",
           "name": "Minor-Major Eleventh (Full Stack)",
           "symbol": "m(maj11)",
+          "stage": 8,
           "intervals": [
             0,
             3,
@@ -591,6 +648,7 @@
           "id": "hdim11",
           "name": "Half-Diminished Eleventh (Full Stack)",
           "symbol": "m11(b5)",
+          "stage": 9,
           "intervals": [
             0,
             3,
@@ -604,6 +662,7 @@
           "id": "dom7s11",
           "name": "Dominant Seventh Sharp Eleventh",
           "symbol": "7(#11)",
+          "stage": 4,
           "intervals": [
             0,
             4,
@@ -616,6 +675,7 @@
           "id": "maj7s11",
           "name": "Major Seventh Sharp Eleventh",
           "symbol": "maj7(#11)",
+          "stage": 5,
           "intervals": [
             0,
             4,
@@ -628,6 +688,7 @@
           "id": "dom9s11",
           "name": "Dominant Ninth Sharp Eleventh",
           "symbol": "9(#11)",
+          "stage": 6,
           "intervals": [
             0,
             4,
@@ -641,6 +702,7 @@
           "id": "maj9s11",
           "name": "Major Ninth Sharp Eleventh",
           "symbol": "maj9(#11)",
+          "stage": 7,
           "intervals": [
             0,
             4,
@@ -654,6 +716,7 @@
           "id": "dom7b9s11",
           "name": "Dominant Seventh Flat Ninth Sharp Eleventh",
           "symbol": "7(b9,#11)",
+          "stage": 10,
           "intervals": [
             0,
             4,
@@ -667,6 +730,7 @@
           "id": "dom7s9s11",
           "name": "Dominant Seventh Sharp Ninth Sharp Eleventh",
           "symbol": "7(#9,#11)",
+          "stage": 11,
           "intervals": [
             0,
             4,
@@ -681,11 +745,13 @@
     {
       "id": "thirteenths",
       "name": "Thirteenth Chords",
+      "stage": 8,
       "structures": [
         {
           "id": "dom13",
           "name": "Dominant Thirteenth (Full Stack)",
           "symbol": "13",
+          "stage": 3,
           "intervals": [
             0,
             4,
@@ -700,6 +766,7 @@
           "id": "maj13",
           "name": "Major Thirteenth (Full Stack)",
           "symbol": "maj13",
+          "stage": 4,
           "intervals": [
             0,
             4,
@@ -714,6 +781,7 @@
           "id": "min13",
           "name": "Minor Thirteenth (Full Stack)",
           "symbol": "m13",
+          "stage": 5,
           "intervals": [
             0,
             3,
@@ -728,6 +796,7 @@
           "id": "dom13no11",
           "name": "Dominant Thirteenth (No Eleventh)",
           "symbol": "13(no11)",
+          "stage": 1,
           "intervals": [
             0,
             4,
@@ -741,6 +810,7 @@
           "id": "maj13no11",
           "name": "Major Thirteenth (No Eleventh)",
           "symbol": "maj13(no11)",
+          "stage": 2,
           "intervals": [
             0,
             4,
@@ -754,6 +824,7 @@
           "id": "dom13s11",
           "name": "Dominant Thirteenth Sharp Eleventh",
           "symbol": "13(#11)",
+          "stage": 6,
           "intervals": [
             0,
             4,
@@ -768,6 +839,7 @@
           "id": "maj13s11",
           "name": "Major Thirteenth Sharp Eleventh",
           "symbol": "maj13(#11)",
+          "stage": 7,
           "intervals": [
             0,
             4,
@@ -782,6 +854,7 @@
           "id": "dom7b13",
           "name": "Dominant Seventh Flat Thirteenth",
           "symbol": "7(b13)",
+          "stage": 8,
           "intervals": [
             0,
             4,
@@ -794,6 +867,7 @@
           "id": "dom7b9b13",
           "name": "Dominant Seventh Flat Ninth Flat Thirteenth",
           "symbol": "7(b9,b13)",
+          "stage": 12,
           "intervals": [
             0,
             4,
@@ -807,6 +881,7 @@
           "id": "dom7s9b13",
           "name": "Dominant Seventh Sharp Ninth Flat Thirteenth",
           "symbol": "7(#9,b13)",
+          "stage": 13,
           "intervals": [
             0,
             4,
@@ -820,6 +895,7 @@
           "id": "dom13b9",
           "name": "Dominant Thirteenth Flat Ninth (No Eleventh)",
           "symbol": "13(b9,no11)",
+          "stage": 10,
           "intervals": [
             0,
             4,
@@ -833,6 +909,7 @@
           "id": "dom13s9",
           "name": "Dominant Thirteenth Sharp Ninth (No Eleventh)",
           "symbol": "13(#9,no11)",
+          "stage": 11,
           "intervals": [
             0,
             4,
@@ -846,6 +923,7 @@
           "id": "dom13b9s11",
           "name": "Dominant Thirteenth Flat Ninth Sharp Eleventh",
           "symbol": "13(b9,#11)",
+          "stage": 14,
           "intervals": [
             0,
             4,
@@ -860,6 +938,7 @@
           "id": "dom13s9s11",
           "name": "Dominant Thirteenth Sharp Ninth Sharp Eleventh",
           "symbol": "13(#9,#11)",
+          "stage": 15,
           "intervals": [
             0,
             4,
@@ -874,6 +953,7 @@
           "id": "dom9b13",
           "name": "Dominant Ninth Flat Thirteenth",
           "symbol": "9(b13)",
+          "stage": 9,
           "intervals": [
             0,
             4,
@@ -888,11 +968,13 @@
     {
       "id": "suspended",
       "name": "Suspended Chords",
+      "stage": 9,
       "structures": [
         {
           "id": "sus2",
           "name": "Suspended Second",
           "symbol": "sus2",
+          "stage": 1,
           "intervals": [
             0,
             2,
@@ -903,6 +985,7 @@
           "id": "sus4",
           "name": "Suspended Fourth",
           "symbol": "sus4",
+          "stage": 2,
           "intervals": [
             0,
             5,
@@ -913,6 +996,7 @@
           "id": "7sus4",
           "name": "Dominant Seventh Suspended Fourth",
           "symbol": "7sus4",
+          "stage": 3,
           "intervals": [
             0,
             5,
@@ -924,6 +1008,7 @@
           "id": "9sus4",
           "name": "Dominant Ninth Suspended Fourth",
           "symbol": "9sus4",
+          "stage": 4,
           "intervals": [
             0,
             5,
@@ -936,6 +1021,7 @@
           "id": "13sus4",
           "name": "Dominant Thirteenth Suspended Fourth",
           "symbol": "13sus4",
+          "stage": 5,
           "intervals": [
             0,
             5,
@@ -950,11 +1036,13 @@
     {
       "id": "added",
       "name": "Added-Tone Chords",
+      "stage": 10,
       "structures": [
         {
           "id": "add9",
           "name": "Major Added Ninth",
           "symbol": "add9",
+          "stage": 1,
           "intervals": [
             0,
             4,
@@ -966,6 +1054,7 @@
           "id": "madd9",
           "name": "Minor Added Ninth",
           "symbol": "m(add9)",
+          "stage": 2,
           "intervals": [
             0,
             3,
@@ -977,6 +1066,7 @@
           "id": "add2",
           "name": "Major Added Second",
           "symbol": "add2",
+          "stage": 3,
           "intervals": [
             0,
             2,
@@ -988,6 +1078,7 @@
           "id": "madd2",
           "name": "Minor Added Second",
           "symbol": "m(add2)",
+          "stage": 4,
           "intervals": [
             0,
             2,
@@ -999,6 +1090,7 @@
           "id": "add11",
           "name": "Major Added Eleventh",
           "symbol": "add11",
+          "stage": 5,
           "intervals": [
             0,
             4,
@@ -1010,6 +1102,7 @@
           "id": "madd11",
           "name": "Minor Added Eleventh",
           "symbol": "m(add11)",
+          "stage": 6,
           "intervals": [
             0,
             3,
@@ -1021,6 +1114,7 @@
           "id": "addSharp11",
           "name": "Major Added Sharp Eleventh",
           "symbol": "add#11",
+          "stage": 7,
           "intervals": [
             0,
             4,
