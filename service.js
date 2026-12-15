@@ -14,6 +14,40 @@ const service = (() => {
     // Simulate the value boundary of a JSON API (no shared mutable references).
     const copy = value => JSON.parse(JSON.stringify(value));
 
+    // Reporting failures must never affect the musical service.
+    function safeReport(type, makeData) {
+        try {
+            if (typeof reporting !== "undefined" && reporting.isActive()) {
+                reporting.record(type, makeData());
+            }
+        } catch (error) {
+            console.warn("Free Ear reporting failed:", error);
+        }
+    }
+
+    function closeActiveExercise(reason) {
+        if (activeExercise) {
+            safeReport("exercise_closed", () => ({ exerciseId: activeExercise.id, reason }));
+        }
+        activeExercise = null;
+    }
+
+    // Browser-only observations. No network or persistence in this local adapter.
+    function reportActivity(type, data) {
+        if (!activeExercise || activeExercise.id !== data?.exerciseId) return;
+        if (type === "exercise_closed") {
+            closeActiveExercise(data.reason);
+        } else if (["sequence_played", "event_played", "event_arpeggiated"].includes(type)) {
+            safeReport(type, () => data);
+        }
+    }
+
+    // Developer-only controls, not a user authentication system.
+    async function startReportingSession() { return reporting.startSession(); }
+    async function getReportingSnapshot() { return reporting.getSnapshot(); }
+    async function endReportingSession() { return reporting.endSession(); }
+    async function clearReportingSession() { reporting.clearSession(); }
+
     async function fetchJSON(path) {
         const response = await fetch(path);
         if (!response.ok) throw new Error(`Unable to load ${path}`);
@@ -27,7 +61,7 @@ const service = (() => {
         ]);
         tunings.clear();
         libraries.clear();
-        activeExercise = null;
+        closeActiveExercise("catalogs_reloaded");
         return copy([tuningCatalog, structureCatalog]);
     }
 
@@ -40,7 +74,7 @@ const service = (() => {
         }
         engine.validateTuning(tuning);
         tunings.set(id, tuning);
-        activeExercise = null;
+        closeActiveExercise("tuning_changed");
         return copy(tuning);
     }
 
@@ -56,7 +90,7 @@ const service = (() => {
             throw new Error("Invalid or incompatible structure library.");
         }
         libraries.set(id, library);
-        activeExercise = null;
+        closeActiveExercise("library_changed");
         return copy({
             id: library.id,
             categories: library.categories.map(category => ({
@@ -76,7 +110,7 @@ const service = (() => {
     }
 
     async function generateExercise(request) {
-        activeExercise = null;
+        closeActiveExercise("new_exercise");
         const { tuningId, libraryId, selection, events, distribution,
             relationships = {}, movement = {}, voicing = {} } = copy(request);
         const tuning = tunings.get(tuningId);
@@ -112,6 +146,30 @@ const service = (() => {
             return result;
         });
         activeExercise = { id, system, sequence };
+        safeReport("exercise_generated", () => ({
+            exerciseId: id,
+            configuration: request,
+            range: engineSelection.range,
+            tuning,
+            library: { id: library.id, name: library.name, version: library.version ?? null,
+                categories: library.categories.map(category => ({ ...category,
+                    structures: category.structures.filter(structure => selection.structureIds.includes(structure.id))
+                })).filter(category => category.structures.length) },
+            engineVersion: engine.version ?? null,
+            answerOptions,
+            events: sequence.map((event, index) => {
+                const soundingRootStep = engine.getSoundedRootStep(event.absoluteSteps, event.rootStep, tuning);
+                const frequencies = publicSequence[index].frequencies;
+                return { ...event, index, isReference: index === 0, frequencies, soundingRootStep,
+                    soundingRootFrequency: frequencies[event.absoluteSteps.indexOf(soundingRootStep)],
+                    bassStep: event.absoluteSteps[0],
+                    voicingSpanSteps: event.absoluteSteps[event.absoluteSteps.length - 1] - event.absoluteSteps[0],
+                    expectedAnswer: { rootStep: event.rootStep,
+                        register: engine.getSoundedRootRegister(event.absoluteSteps, event.rootStep, tuning),
+                        category: event.categoryId, structure: event.structure.id, inversion: event.inversion }
+                };
+            })
+        }));
         return copy({ id, sequence: publicSequence, answerOptions });
     }
 
@@ -122,9 +180,13 @@ const service = (() => {
         if (!Number.isInteger(index) || index < 1 || index >= activeExercise.sequence.length) {
             throw new Error("Invalid exercise event.");
         }
-        return engine.checkEventAnswer(activeExercise.system,
-            activeExercise.sequence[index], copy(answer));
+        const submitted = copy(answer);
+        const correct = engine.checkEventAnswer(activeExercise.system,
+            activeExercise.sequence[index], submitted);
+        safeReport("answer_checked", () => ({ exerciseId, eventIndex: index, answer: submitted, correct }));
+        return correct;
     }
 
-    return Object.freeze({ getCatalogs, loadTuning, loadLibrary, generateExercise, checkAnswer });
+    return Object.freeze({ getCatalogs, loadTuning, loadLibrary, generateExercise, checkAnswer, reportActivity,
+        startReportingSession, getReportingSnapshot, endReportingSession, clearReportingSession });
 })();

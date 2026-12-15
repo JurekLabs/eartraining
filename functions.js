@@ -159,7 +159,18 @@ function readPitchRange(tuning) {
     return { minStep, minRegister, maxStep, maxRegister };
 }
 
-function playAnswerEvent(event, arpeggiated = false) {
+// Snapshot playback settings; duration is a fraction of one beat.
+function readPlaybackSettings() {
+    const bpm = document.getElementById("bpm");
+    const length = document.getElementById("toneLength");
+    return {
+        bpm: bpm.checkValidity() && Number.isFinite(bpm.valueAsNumber) ? bpm.valueAsNumber : null,
+        tone: document.getElementById("tone").value,
+        toneLength: length.checkValidity() && Number.isFinite(length.valueAsNumber) ? length.valueAsNumber / 100 : null
+    };
+}
+
+function playAnswerEvent(event, arpeggiated = false, exerciseId = null, eventIndex = null) {
     const bpm = document.getElementById("bpm");
     const tone = document.getElementById("tone").value;
     const toneLength = document.getElementById("toneLength");
@@ -177,6 +188,11 @@ function playAnswerEvent(event, arpeggiated = false) {
     const frequencySequence = arpeggiated
         ? frequencies.map(frequency => [frequency])
         : [frequencies];
+
+    service.reportActivity(arpeggiated ? "event_arpeggiated" : "event_played", {
+        exerciseId, eventIndex,
+        playback: { bpm: bpm.valueAsNumber, tone, toneLength: toneLength.valueAsNumber / 100 }
+    });
 
     playEventSequence(
         frequencySequence,

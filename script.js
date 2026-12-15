@@ -1,5 +1,13 @@
 let currentSystem = null;
 let generatedSequence = [];
+let currentExerciseId = null;
+
+function closeDisplayedExercise(reason) {
+    if (currentExerciseId !== null) {
+        service.reportActivity("exercise_closed", { exerciseId: currentExerciseId, reason });
+        currentExerciseId = null;
+    }
+}
 
 document.getElementById("preview")
     .addEventListener("click", () => {
@@ -35,6 +43,7 @@ async function updateMusicalSettings(update) {
     library.disabled = true;
     generate.disabled = true;
 
+    closeDisplayedExercise("musical_settings_changed");
     currentSystem = null;
     generatedSequence = [];
 
@@ -92,6 +101,7 @@ document.getElementById("generateSequence")
         const answerGrid = document.getElementById("answerGrid");
         testPlay.disabled = true;
         document.getElementById("checkAll").disabled = true;
+        closeDisplayedExercise("new_exercise_requested");
         generatedSequence = [];
         answerGrid.replaceChildren();
         output.textContent = "";
@@ -140,14 +150,17 @@ document.getElementById("generateSequence")
                 distribution,
                 relationships,
                 movement,
-                voicing
+                voicing,
+                playback: readPlaybackSettings()
             });
 
+            currentExerciseId = exercise.id;
             generatedSequence = exercise.sequence;
             renderAnswerGrid(
                 generatedSequence,
                 exercise.answerOptions,
-                playAnswerEvent,
+                (event, arpeggiated) => playAnswerEvent(event, arpeggiated,
+                    exercise.id, exercise.sequence.indexOf(event)),
                 (index, answer) => service.checkAnswer(exercise.id, index, answer)
             );
 
@@ -157,6 +170,7 @@ document.getElementById("generateSequence")
                 generatedSequence.length <= 1;
 
         } catch (error) {
+            closeDisplayedExercise("exercise_failed");
             generatedSequence = [];
             answerGrid.replaceChildren();
             output.textContent = error.message;
@@ -196,6 +210,11 @@ document.getElementById("playSequence")
             alert("Invalid tone length.");
             return;
         }
+
+        service.reportActivity("sequence_played", {
+            exerciseId: currentExerciseId,
+            playback: { bpm: bpm.valueAsNumber, tone, toneLength: toneLength.valueAsNumber / 100 }
+        });
 
         playEventSequence(
             frequencySequence,
