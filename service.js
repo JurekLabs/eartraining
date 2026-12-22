@@ -104,6 +104,17 @@ const service = (() => {
         });
     }
 
+    // Full cached definitions for opt-in local guided testing. The planner
+    // needs unselected structures and stage metadata, not just renderer options.
+    async function getPlanningDefinitions(tuningId, libraryId) {
+        const tuning = tunings.get(tuningId);
+        const library = libraries.get(libraryId);
+        if (!tuning || !library || library.tuning !== tuningId) {
+            throw new Error("Load a compatible tuning and structure library first.");
+        }
+        return copy({ tuning, library });
+    }
+
     // Null denotes an unlimited maximum on the wire; Infinity is engine-only.
     function movementRule(rule = {}) {
         return { ...rule, max: rule.max ?? Infinity };
@@ -187,6 +198,6 @@ const service = (() => {
         return correct;
     }
 
-    return Object.freeze({ getCatalogs, loadTuning, loadLibrary, generateExercise, checkAnswer, reportActivity,
+    return Object.freeze({ getCatalogs, loadTuning, loadLibrary, getPlanningDefinitions, generateExercise, checkAnswer, reportActivity,
         startReportingSession, getReportingSnapshot, endReportingSession, clearReportingSession });
 })();
